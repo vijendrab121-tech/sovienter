@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sovienter Studio</title>
+<title>Sovienter Studio - Free Photo Editor, Poster Maker Online</title>
+<meta name="description" content="Sovienter Studio se free me poster, photo edit aur design banao. Text, filter, AI image aur template ke saath. Koi sign-up nahi.">
+<meta name="theme-color" content="#2447f5">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Playfair+Display:wght@400;700&family=Bebas+Neue&family=Pacifico&family=Noto+Sans+Devanagari:wght@400;700&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -12,7 +14,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--pn);border-bottom:1px solid var(--line)}
+header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--pn);border-bottom:1px solid var(--line);flex-wrap:wrap}
 header b{font-size:16px;margin-right:auto}header b span{color:#6f8bff}
 button,select,label.btn,a.btn{font:inherit;color:var(--ink);background:#26323c;border:1px solid var(--line);border-radius:8px;padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
 button:hover,label.btn:hover{border-color:var(--acc)}
@@ -34,12 +36,16 @@ textarea{width:100%;height:70px;background:#10161b;color:var(--ink);border:1px s
 .sw{width:38px;height:38px;border-radius:8px;padding:0}
 .chip.on{background:var(--acc);border-color:var(--acc)}
 #msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:9px 16px;border-radius:8px;display:none;z-index:9;max-width:90%;text-align:center}
+footer{background:var(--pn);border-top:1px solid var(--line);padding:14px 12px;color:var(--mut);font-size:13px}
+.f-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.f-links a{color:var(--mut);text-decoration:none}.f-links a:hover{color:#6f8bff}
 </style>
 </head>
 <body>
 <header>
   <b><span>Sovienter</span> Studio</b>
   <a class="btn" href="index.html" title="Document scanner">📄 Scanner</a>
+  <a class="btn" href="converter.html" title="Converter">🔄 Converter</a>
   <select id="size" onchange="setSize(this.value)" aria-label="Canvas size">
     <option value="1080x1080">Instagram Post</option><option value="1080x1920">Story / Status</option>
     <option value="1280x720">YouTube Thumb</option><option value="794x1123">A4 Page</option><option value="1050x600">Visiting Card</option>
@@ -51,6 +57,12 @@ textarea{width:100%;height:70px;background:#10161b;color:var(--ink);border:1px s
 <nav id="tabs">
   <button data-t="add" class="on">➕ Add</button><button data-t="ai">✨ AI</button><button data-t="edit">🎚 Edit</button><button data-t="save">⬇ Save</button>
 </nav>
+<footer>
+  <b style="color:var(--ink)"><span style="color:#6f8bff">Sovienter</span> Studio</b>
+  <p style="margin:6px 0 0">Free photo editor aur poster maker. Text, shape, filter aur AI image se design banao. Tumhara design tumhare phone me hi banta hai.</p>
+  <div class="f-links"><a href="index.html">Scanner</a><a href="converter.html">Converter</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a><a href="mailto:contact@sovienter.com">contact@sovienter.com</a></div>
+  <p style="margin:8px 0 0">© 2026 Sovienter Studio. All rights reserved.</p>
+</footer>
 <div id="msg" role="status"></div>
 
 <script>
