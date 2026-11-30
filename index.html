@@ -86,7 +86,6 @@ progress{width:100%;accent-color:var(--acc)}
   <a class="logo" href="/"><i>S</i>Sovienter Scan</a>
   <a class="l" href="converter.html">Converter</a><a class="l" href="studio.html">Studio</a>
 </header>
-
 <section class="hero">
   <h1>Photo kheencho. <em>Saaf PDF</em> pao.</h1>
   <p>Document ki photo lo, edges apne aap seedhi ho jaati hain, shadow hat jaata hai, aur 10 second mein PDF ready. Free, bina sign-up.</p>
@@ -96,7 +95,6 @@ progress{width:100%;accent-color:var(--acc)}
   </div>
   <ul class="pills"><li>Auto crop</li><li>Shadow remove</li><li>Hindi + English OCR</li><li>Photo phone mein hi process hoti hai</li></ul>
 </section>
-
 <main class="app">
   <div>
     <div class="card" id="stage">
@@ -111,7 +109,6 @@ progress{width:100%;accent-color:var(--acc)}
     </div>
     <div id="strip"></div>
   </div>
-
   <aside class="card tools">
     <h3>Filter</h3>
     <div class="row" id="filters">
@@ -131,7 +128,6 @@ progress{width:100%;accent-color:var(--acc)}
     <div class="row"><select id="lang"><option value="eng">English</option><option value="hin+eng">Hindi + English</option></select><button id="ocrBtn" class="pri">🧠 OCR</button></div>
   </aside>
 </main>
-
 <section class="sec"><h2>Kaise kaam karta hai</h2>
   <div class="g3">
     <div class="card"><div class="num">1</div><b>Photo lo</b><p>Document ko table par rakho aur Scan dabao, ya gallery se photo chuno.</p></div>
@@ -139,14 +135,12 @@ progress{width:100%;accent-color:var(--acc)}
     <div class="card"><div class="num">3</div><b>PDF ya text</b><p>Saare pages ek PDF mein, JPG mein, ya OCR se editable text mein.</p></div>
   </div>
 </section>
-
 <section class="sec"><h2>Aksar pooche jaane wale sawal</h2>
   <details><summary>Kya ye free hai?</summary><p>Haan, bilkul free hai aur sign-up ki zaroorat nahi.</p></details>
   <details><summary>Meri photo kahin upload hoti hai?</summary><p>Scan, filter, crop aur PDF banana sab aapke phone ya browser mein hota hai. OCR chalane par sirf text-engine ka data internet se aata hai, aapki photo nahi jaati.</p></details>
   <details><summary>Hindi text nikal sakte hain?</summary><p>Haan, OCR mein "Hindi + English" chuno. Saaf photo par result behtar aata hai.</p></details>
   <details><summary>Kitne pages ka PDF ban sakta hai?</summary><p>Koi tay limit nahi hai. Bahut zyada pages par phone ki memory ka asar pad sakta hai.</p></details>
 </section>
-
 <footer>
   <div class="f-grid">
     <div><b style="color:var(--acc);font-size:16px">sovienter.com</b><p style="margin:6px 0 0;max-width:420px">Sovienter Scan - Photo se saaf PDF. Magic Filter, Auto Crop aur OCR ke saath. Free aur fast.</p></div>
@@ -154,7 +148,6 @@ progress{width:100%;accent-color:var(--acc)}
   </div>
   <div class="f-bottom"><span>© 2026 sovienter.com | Sovienter Scan. All rights reserved.</span><span>Made in India</span></div>
 </footer>
-
 <div id="msg" role="status"></div>
 <div id="ocr"><div class="box">
   <b>Nikla hua text (edit kar sakte ho)</b>
@@ -169,7 +162,6 @@ const MAX=2200,PREV=1000;
 const toast=t=>{const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(m.t);m.t=setTimeout(()=>m.style.display='none',2200)};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const scaled=(src,max)=>{const k=Math.min(1,max/Math.max(src.width,src.height));if(k===1)return src;const c=mk(Math.round(src.width*k),Math.round(src.height*k));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c};
-
 function process(src,p,out){
   const w=src.width,h=src.height;out.width=w;out.height=h;
   const c=out.getContext('2d');c.drawImage(src,0,0);
@@ -195,7 +187,6 @@ function process(src,p,out){
   }
   c.putImageData(im,0,0);
 }
-
 function detect(src){
   const t=scaled(src,300),w=t.width,h=t.height,N=w*h,d=t.getContext('2d').getImageData(0,0,w,h).data,g=new Uint8Array(N),H=new Uint32Array(256);
   for(let j=0;j<N;j++){g[j]=(d[j*4]*77+d[j*4+1]*150+d[j*4+2]*29)>>8;H[g[j]]++}
@@ -228,7 +219,6 @@ function detect(src){
   if(Math.abs(ar)/2<N*.2)return null;
   return B.p.map(([x,y])=>({x:x/w,y:y/h}));
 }
-
 function warp(src,qd){
   const P=qd.map(p=>[p.x*src.width,p.y*src.height]),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   let W=Math.round(Math.max(dist(P[0],P[1]),dist(P[3],P[2]))),Hh=Math.round(Math.max(dist(P[0],P[3]),dist(P[1],P[2])));
@@ -245,7 +235,6 @@ function warp(src,qd){
       for(let c=0;c<4;c++)o[oi+c]=(sd[i00+c]*(1-fx)+sd[i10+c]*fx)*(1-fy)+(sd[i01+c]*(1-fx)+sd[i11+c]*fx)*fy}}
   oc.putImageData(od,0,0);return out;
 }
-
 function addPage(img){
   const orig=scaled(img,MAX);let c=orig;
   if(orig!==img){}else{c=mk(img.width,img.height);c.getContext('2d').drawImage(img,0,0)}
@@ -256,7 +245,6 @@ function addPage(img){
 function loadFiles(files){[...files].forEach(f=>{const img=new Image();img.onload=()=>{addPage(img);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)})}
 $('cam').onchange=e=>{loadFiles(e.target.files);e.target.value=''};
 $('up').onchange=e=>{loadFiles(e.target.files);e.target.value=''};
-
 let raf=0;
 function render(){
   const p=pages[cur];if(!p)return;
@@ -277,7 +265,6 @@ function select(i){
   s.insertAdjacentHTML('beforeend','<label class="addtile" for="up" title="Aur page jodo">+</label>');
 }
 const setBase=(p,b)=>{p.base=b;p.prev=scaled(b,PREV);select(cur)};
-
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{if(cur<0)return;pages[cur].f=b.dataset.f;select(cur)});
 $('br').oninput=e=>{if(cur<0)return;pages[cur].br=+e.target.value;$('bv').textContent=e.target.value;rq()};
 $('ct').oninput=e=>{if(cur<0)return;pages[cur].ct=+e.target.value;$('cvv').textContent=e.target.value;rq()};
@@ -288,7 +275,6 @@ function rotate(deg){
 $('rl').onclick=()=>rotate(-90);$('rr').onclick=()=>rotate(90);
 $('reset').onclick=()=>{if(cur<0)return;const p=pages[cur];p.br=p.ct=0;p.f='magic';setBase(p,p.orig);toast('Original wapas aa gaya')};
 $('del').onclick=()=>{if(cur<0)return;pages.splice(cur,1);select(Math.min(cur,pages.length-1));toast('Page delete ho gaya')};
-
 const ov=$('ov');
 function endCrop(){editing=false;ov.style.display='none';$('apply').style.display='none'}
 function drawQ(){
@@ -314,14 +300,15 @@ $('cropBtn').onclick=()=>{
 };
 $('apply').onclick=()=>{const p=pages[cur];setBase(p,warp(p.base,q));toast('Crop + straighten ho gaya')};
 addEventListener('resize',()=>{if(editing)drawQ()});
-
 function wm(c){
-  const x=c.getContext('2d'),fs=Math.max(14,Math.round(c.width*.024)),pad=Math.round(fs*.6),t='sovienter.com';
-  x.save();x.font='600 '+fs+'px system-ui,-apple-system,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';
-  const tw=x.measureText(t).width,bw=tw+pad*2,bh=fs+pad,bx=(c.width-bw)/2,by=c.height-bh-pad*.6;
-  x.fillStyle='rgba(255,255,255,.82)';x.beginPath();
+  const x=c.getContext('2d'),fs=Math.max(13,Math.round(c.width*.02)),pad=Math.round(fs*.7),t='sovienter.com';
+  x.save();x.font='700 '+fs+'px system-ui,-apple-system,sans-serif';x.textAlign='center';x.textBaseline='middle';
+  const tw=x.measureText(t).width,bw=tw+pad*2,bh=fs+pad*.9,bx=c.width-bw-pad,by=c.height-bh-pad*.7;
+  x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.shadowOffsetY=2;
+  x.fillStyle='rgba(16,24,40,.78)';x.beginPath();
   if(x.roundRect)x.roundRect(bx,by,bw,bh,bh/2);else x.rect(bx,by,bw,bh);
-  x.fill();x.fillStyle='rgba(20,30,40,.9)';x.fillText(t,c.width/2,by+bh-pad*.75);x.restore();
+  x.fill();x.shadowColor='transparent';
+  x.fillStyle='#fff';x.fillText(t,bx+bw/2,by+bh/2+1);x.restore();
 }
 const finalCanvas=(p,noWm)=>{const c=mk(1,1);process(p.base,p,c);if(!noWm&&$('wm').checked)wm(c);return c};
 $('jpg').onclick=()=>{
@@ -354,9 +341,7 @@ $('mvL').onclick=()=>mv(-1);$('mvR').onclick=()=>mv(1);
 const st=$('stage');
 st.addEventListener('dragover',e=>{e.preventDefault();st.classList.add('drag')});
 st.addEventListener('dragleave',()=>st.classList.remove('drag'));
-st.addEventListener('drop',e=>{e.preventDefault();st.classList.remove('drag');loadFiles([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')))});
-
-let tessLoaded=null;
+st.addEventListener('drop',e=>{e.preventDefault();st.classList.remove('drag');loadFiles([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')))});let tessLoaded=null;
 const loadTess=()=>tessLoaded||(tessLoaded=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{tessLoaded=null;no()};document.head.appendChild(s)}));
 $('ocrBtn').onclick=async()=>{
   if(cur<0){toast('Pehle koi page scan karo');return}
