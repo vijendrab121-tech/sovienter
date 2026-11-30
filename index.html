@@ -6,6 +6,7 @@
 <title>Sovienter Scan - Free Online Document Scanner | Photo se PDF Banao</title>
 <meta name="description" content="Sovienter Scan se photo kheenchkar turant saaf PDF aur JPG banao. Magic Filter, Auto Crop, OCR se text nikalo. Free, fast aur mobile friendly.">
 <meta name="theme-color" content="#ff5a1f">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8868176878203275" crossorigin="anonymous"></script>
 <meta property="og:title" content="Sovienter Scan - Photo se saaf PDF">
 <meta property="og:description" content="Auto crop, shadow remove, OCR. Free aur fast document scanner.">
 <script>
@@ -122,6 +123,7 @@ progress{width:100%;accent-color:var(--acc)}
     <label class="chk"><input type="checkbox" id="auto" checked> Auto-detect edges</label>
     <h3>Export</h3>
     <select id="pq" aria-label="PDF quality"><option value="0.6">PDF chhoti (WhatsApp ke liye)</option><option value="0.85" selected>PDF normal</option><option value="0.95">PDF high quality</option></select>
+    <label class="chk"><input type="checkbox" id="wm" checked> sovienter.com watermark lagao</label>
     <div class="row"><button class="pri" id="pdf">⬇ PDF</button><button id="jpg">⬇ JPG</button></div>
     <button class="wa" id="shareBtn">💬 WhatsApp Share</button>
     <button id="studioBtn">🎨 Studio mein edit karo</button>
@@ -147,10 +149,10 @@ progress{width:100%;accent-color:var(--acc)}
 
 <footer>
   <div class="f-grid">
-    <div><b>Sovienter Scan</b><p style="margin:6px 0 0;max-width:420px">Photo se saaf PDF. Magic Filter, Auto Crop aur OCR ke saath. Free aur fast.</p></div>
+    <div><b style="color:var(--acc);font-size:16px">sovienter.com</b><p style="margin:6px 0 0;max-width:420px">Sovienter Scan - Photo se saaf PDF. Magic Filter, Auto Crop aur OCR ke saath. Free aur fast.</p></div>
     <nav class="f-links" aria-label="Footer"><a href="converter.html">Converter</a><a href="studio.html">Studio</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a><a href="mailto:contact@sovienter.com">contact@sovienter.com</a></nav>
   </div>
-  <div class="f-bottom"><span>© 2026 Sovienter Scan. All rights reserved.</span><span>Made in India</span></div>
+  <div class="f-bottom"><span>© 2026 sovienter.com | Sovienter Scan. All rights reserved.</span><span>Made in India</span></div>
 </footer>
 
 <div id="msg" role="status"></div>
@@ -168,7 +170,6 @@ const toast=t=>{const m=$('msg');m.textContent=t;m.style.display='block';clearTi
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const scaled=(src,max)=>{const k=Math.min(1,max/Math.max(src.width,src.height));if(k===1)return src;const c=mk(Math.round(src.width*k),Math.round(src.height*k));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c};
 
-/* ---------- Image processing: adaptive (shadow-proof) filters ---------- */
 function process(src,p,out){
   const w=src.width,h=src.height;out.width=w;out.height=h;
   const c=out.getContext('2d');c.drawImage(src,0,0);
@@ -195,7 +196,6 @@ function process(src,p,out){
   c.putImageData(im,0,0);
 }
 
-/* ---------- AI-style auto edge detection (Otsu + largest bright region) ---------- */
 function detect(src){
   const t=scaled(src,300),w=t.width,h=t.height,N=w*h,d=t.getContext('2d').getImageData(0,0,w,h).data,g=new Uint8Array(N),H=new Uint32Array(256);
   for(let j=0;j<N;j++){g[j]=(d[j*4]*77+d[j*4+1]*150+d[j*4+2]*29)>>8;H[g[j]]++}
@@ -210,21 +210,25 @@ function detect(src){
   const vis=new Uint8Array(N),st=new Int32Array(N);let B=null;
   for(let s=0;s<N;s++){
     if(!bin[s]||vis[s])continue;
-    let sp=0,cnt=0,mnS=1e9,mxS=-1e9,mnD=1e9,mxD=-1e9,a,b2,c2,e;
+    let sp=0,cnt=0,bt=0,mnS=1e9,mxS=-1e9,mnD=1e9,mxD=-1e9,a,b2,c2,e;
     st[sp++]=s;vis[s]=1;
-    while(sp){const j=st[--sp],x=j%w,y=(j/w)|0;cnt++;const S=x+y,D=x-y;
+    while(sp){const j=st[--sp],x=j%w,y=(j/w)|0;cnt++;if(x===0||y===0||x===w-1||y===h-1)bt++;const S=x+y,D=x-y;
       if(S<mnS){mnS=S;a=[x,y]}if(S>mxS){mxS=S;b2=[x,y]}if(D>mxD){mxD=D;c2=[x,y]}if(D<mnD){mnD=D;e=[x,y]}
       if(x>0&&bin[j-1]&&!vis[j-1]){vis[j-1]=1;st[sp++]=j-1}
       if(x<w-1&&bin[j+1]&&!vis[j+1]){vis[j+1]=1;st[sp++]=j+1}
       if(y>0&&bin[j-w]&&!vis[j-w]){vis[j-w]=1;st[sp++]=j-w}
       if(y<h-1&&bin[j+w]&&!vis[j+w]){vis[j+w]=1;st[sp++]=j+w}}
-    if(!B||cnt>B.cnt)B={cnt,p:[a,c2,b2,e]};
+    if(!B||cnt>B.cnt)B={cnt,bt,p:[a,c2,b2,e]};
   }
   if(!B||B.cnt<N*.15)return null;
+  if(B.bt>.25*2*(w+h))return null;
+  const P=B.p,ang=(a,b,c)=>{const u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]];return Math.acos((u[0]*v[0]+u[1]*v[1])/((Math.hypot(u[0],u[1])*Math.hypot(v[0],v[1]))||1))*180/Math.PI};
+  for(let i=0;i<4;i++){const an=ang(P[(i+3)%4],P[i],P[(i+1)%4]);if(!(an>55&&an<125))return null}
+  let ar=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];ar+=a[0]*b[1]-b[0]*a[1]}
+  if(Math.abs(ar)/2<N*.2)return null;
   return B.p.map(([x,y])=>({x:x/w,y:y/h}));
 }
 
-/* ---------- Perspective warp (homography) ---------- */
 function warp(src,qd){
   const P=qd.map(p=>[p.x*src.width,p.y*src.height]),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   let W=Math.round(Math.max(dist(P[0],P[1]),dist(P[3],P[2]))),Hh=Math.round(Math.max(dist(P[0],P[3]),dist(P[1],P[2])));
@@ -242,12 +246,11 @@ function warp(src,qd){
   oc.putImageData(od,0,0);return out;
 }
 
-/* ---------- Pages ---------- */
 function addPage(img){
   const orig=scaled(img,MAX);let c=orig;
   if(orig!==img){}else{c=mk(img.width,img.height);c.getContext('2d').drawImage(img,0,0)}
   const p={orig:c,base:c,f:'magic',br:0,ct:0,th:mk(60,84)};
-  if($('auto').checked){const qd=detect(c);if(qd){p.base=warp(c,qd);toast('Edges mil gayi, page seedha ho gaya')}}
+  if($('auto').checked){const qd=detect(c);if(qd){p.base=warp(c,qd);toast('Edges mil gayi, page seedha ho gaya')}else toast('Edges pakki nahi mili, original rakha. Crop se khud set kar sakte ho.',3800)}
   p.prev=scaled(p.base,PREV);pages.push(p);select(pages.length-1);
 }
 function loadFiles(files){[...files].forEach(f=>{const img=new Image();img.onload=()=>{addPage(img);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)})}
@@ -286,7 +289,6 @@ $('rl').onclick=()=>rotate(-90);$('rr').onclick=()=>rotate(90);
 $('reset').onclick=()=>{if(cur<0)return;const p=pages[cur];p.br=p.ct=0;p.f='magic';setBase(p,p.orig);toast('Original wapas aa gaya')};
 $('del').onclick=()=>{if(cur<0)return;pages.splice(cur,1);select(Math.min(cur,pages.length-1));toast('Page delete ho gaya')};
 
-/* ---------- Crop with 4 free corners ---------- */
 const ov=$('ov');
 function endCrop(){editing=false;ov.style.display='none';$('apply').style.display='none'}
 function drawQ(){
@@ -313,8 +315,15 @@ $('cropBtn').onclick=()=>{
 $('apply').onclick=()=>{const p=pages[cur];setBase(p,warp(p.base,q));toast('Crop + straighten ho gaya')};
 addEventListener('resize',()=>{if(editing)drawQ()});
 
-/* ---------- Export ---------- */
-const finalCanvas=p=>{const c=mk(1,1);process(p.base,p,c);return c};
+function wm(c){
+  const x=c.getContext('2d'),fs=Math.max(14,Math.round(c.width*.024)),pad=Math.round(fs*.6),t='sovienter.com';
+  x.save();x.font='600 '+fs+'px system-ui,-apple-system,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';
+  const tw=x.measureText(t).width,bw=tw+pad*2,bh=fs+pad,bx=(c.width-bw)/2,by=c.height-bh-pad*.6;
+  x.fillStyle='rgba(255,255,255,.82)';x.beginPath();
+  if(x.roundRect)x.roundRect(bx,by,bw,bh,bh/2);else x.rect(bx,by,bw,bh);
+  x.fill();x.fillStyle='rgba(20,30,40,.9)';x.fillText(t,c.width/2,by+bh-pad*.75);x.restore();
+}
+const finalCanvas=(p,noWm)=>{const c=mk(1,1);process(p.base,p,c);if(!noWm&&$('wm').checked)wm(c);return c};
 $('jpg').onclick=()=>{
   if(cur<0)return;
   finalCanvas(pages[cur]).toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sovienter-scan-'+(cur+1)+'.jpg';a.click()},'image/jpeg',.92);
@@ -337,7 +346,7 @@ $('shareBtn').onclick=async()=>{
 };
 $('studioBtn').onclick=()=>{
   if(cur<0){location.href='studio.html';return}
-  try{sessionStorage.setItem('sov_img',scaled(finalCanvas(pages[cur]),1600).toDataURL('image/jpeg',.85));location.href='studio.html'}
+  try{sessionStorage.setItem('sov_img',scaled(finalCanvas(pages[cur],true),1600).toDataURL('image/jpeg',.85));location.href='studio.html'}
   catch(e){toast('Image badi hai. JPG save karke Studio mein upload karo.')}
 };
 const mv=d=>{const j=cur+d;if(cur<0||j<0||j>=pages.length)return;[pages[cur],pages[j]]=[pages[j],pages[cur]];select(j)};
@@ -347,7 +356,6 @@ st.addEventListener('dragover',e=>{e.preventDefault();st.classList.add('drag')})
 st.addEventListener('dragleave',()=>st.classList.remove('drag'));
 st.addEventListener('drop',e=>{e.preventDefault();st.classList.remove('drag');loadFiles([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')))});
 
-/* ---------- OCR (on-device AI, Tesseract.js) ---------- */
 let tessLoaded=null;
 const loadTess=()=>tessLoaded||(tessLoaded=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{tessLoaded=null;no()};document.head.appendChild(s)}));
 $('ocrBtn').onclick=async()=>{
