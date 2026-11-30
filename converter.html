@@ -6,6 +6,7 @@
 <title>Sovienter Converter - Image to PDF, PDF to JPG, Merge, Split, Compress | Free</title>
 <meta name="description" content="Free online converter: Image se PDF, PDF se JPG/PNG, JPG PNG WebP convert, PDF merge, split, compress aur PDF se text. Sab kuch aapke browser mein, file upload nahi hoti.">
 <meta name="theme-color" content="#ff5a1f">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8868176878203275" crossorigin="anonymous"></script>
 <script>
 if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
   location.replace('https://' + location.host + location.pathname + location.search);
@@ -55,8 +56,11 @@ progress{width:100%;accent-color:var(--acc)}
 .res img{width:44px;height:44px;border-radius:8px;object-fit:cover}
 .res .btn{padding:7px 11px}
 .note{font-size:13px;color:var(--mut)}
+.chk{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px}
 footer{max-width:900px;margin:30px auto 0;padding:18px 14px 26px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
-.f-links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}.f-links a{text-decoration:none}.f-links a:hover{color:var(--acc);text-decoration:underline}
+.f-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.f-links{display:flex;flex-wrap:wrap;gap:14px}.f-links a{text-decoration:none}.f-links a:hover{color:var(--acc);text-decoration:underline}
+.f-bottom{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 #msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:99;max-width:90%;text-align:center}
 </style>
 </head>
@@ -65,20 +69,18 @@ footer{max-width:900px;margin:30px auto 0;padding:18px 14px 26px;border-top:1px 
   <a class="logo" href="/"><i>S</i>Sovienter</a>
   <a class="l" href="/">Scanner</a><a class="l" href="studio.html">Studio</a>
 </header>
-
 <section class="hero">
   <h1>PDF aur Image <em>convert</em> karo</h1>
   <p>Image se PDF, PDF se JPG, merge, split, compress, sab ek jagah. Files aapke phone ya computer se bahar nahi jaatin.</p>
 </section>
-
 <nav id="tabs" aria-label="Tools"></nav>
-
 <main class="app">
   <div class="card">
     <p id="desc"></p>
     <label class="dz" id="dz"><span class="ico">📂</span><b>Files yahan daalo</b><span>ya tap karke chuno</span><input id="fi" type="file"></label>
     <div id="list"></div>
     <div id="opts"></div>
+    <label class="chk"><input type="checkbox" id="wm" checked> sovienter.com watermark lagao (side me)</label>
     <button class="pri big" id="go">Convert karo</button>
     <div id="pg" hidden><progress id="bar" value="0" max="1"></progress><small id="st" class="note"></small></div>
   </div>
@@ -88,13 +90,14 @@ footer{max-width:900px;margin:30px auto 0;padding:18px 14px 26px;border-top:1px 
   </div>
   <p class="note">Word, Excel ya PowerPoint conversion ke liye server chahiye, wo abhi is page mein nahi hai. Scanned PDF se text nikalna ho to <a href="/">Scanner ka OCR</a> use karo.</p>
 </main>
-
 <footer>
-  <nav class="f-links" aria-label="Footer"><a href="/">Scanner</a><a href="studio.html">Studio</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
-  <div>© 2026 Sovienter. Made in India.</div>
+  <div class="f-grid">
+    <div><b style="color:var(--acc);font-size:16px">sovienter.com</b><p style="margin:6px 0 0;max-width:420px">Sovienter Converter - Free Image to PDF, PDF to JPG, Merge, Split, Compress.</p></div>
+    <nav class="f-links" aria-label="Footer"><a href="/">Scanner</a><a href="studio.html">Studio</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a><a href="mailto:contact@sovienter.com">contact@sovienter.com</a></nav>
+  </div>
+  <div class="f-bottom"><span>© 2026 sovienter.com | Sovienter Converter. All rights reserved.</span><span>Made in India</span></div>
 </footer>
 <div id="msg" role="status"></div>
-
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -103,8 +106,16 @@ const toast=(t,ms=2800)=>{const m=$('msg');m.textContent=t;m.style.display='bloc
 const cvs=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const tb=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 const extOf=m=>({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[m]||'png');
-
-/* lazy libraries (cdnjs) */
+function drawWM(c){
+  const x=c.getContext('2d'),fs=Math.max(13,Math.round(c.width*.02)),pad=Math.round(fs*.7),t='sovienter.com';
+  x.save();x.font='700 '+fs+'px system-ui,-apple-system,sans-serif';x.textAlign='center';x.textBaseline='middle';
+  const tw=x.measureText(t).width,bw=tw+pad*2,bh=fs+pad*.9,bx=c.width-bw-pad,by=c.height-bh-pad*.7;
+  x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.shadowOffsetY=2;
+  x.fillStyle='rgba(16,24,40,.78)';x.beginPath();
+  if(x.roundRect)x.roundRect(bx,by,bw,bh,bh/2);else x.rect(bx,by,bw,bh);
+  x.fill();x.shadowColor='transparent';x.fillStyle='#fff';x.fillText(t,bx+bw/2,by+bh/2+1);x.restore();
+}
+const maybeWM=c=>{if($('wm').checked)drawWM(c);return c};
 const CD='https://cdnjs.cloudflare.com/ajax/libs/';
 const LIBS={pdflib:[CD+'pdf-lib/1.17.1/pdf-lib.min.js',()=>window.PDFLib],pdfjs:[CD+'pdf.js/3.11.174/pdf.min.js',()=>window.pdfjsLib],zip:[CD+'jszip/3.10.1/jszip.min.js',()=>window.JSZip]};
 const loading={};
@@ -114,8 +125,6 @@ function need(k){
     s.onload=()=>{if(k==='pdfjs')pdfjsLib.GlobalWorkerOptions.workerSrc=CD+'pdf.js/3.11.174/pdf.worker.min.js';ok()};
     s.onerror=()=>{delete loading[k];no(new Error('Library load nahi hui. Internet check karo.'))};document.head.appendChild(s)}));
 }
-
-/* helpers */
 async function bmp(file){
   let w,h,src;
   try{src=await createImageBitmap(file);w=src.width;h=src.height}
@@ -139,8 +148,6 @@ const base=()=>items[0].name.replace(/\.[^.]+$/,'');
 const getO=()=>{const o={};document.querySelectorAll('#opts [data-o]').forEach(e=>o[e.dataset.o]=e.value);return o};
 const prog=async(i,n,t)=>{$('bar').value=i/n;$('st').textContent=t+' ('+(i+1)+'/'+n+')';await new Promise(r=>setTimeout(r,0))};
 const pdfDoc=async()=>{await need('pdfjs');try{return await pdfjsLib.getDocument({data:await items[0].file.arrayBuffer()}).promise}catch(e){throw new Error('PDF khul nahi payi (password ya kharab file ho sakti hai)')}};
-
-/* tools */
 const FMT=[['jpeg','JPG'],['png','PNG'],['webp','WebP']];
 const TOOLS={
   img2pdf:{n:'🖼 Image → PDF',d:'JPG, PNG, WebP photos ko ek PDF mein jodo. Order ▲▼ se badlo.',pdf:0,multi:1,
@@ -158,7 +165,6 @@ const TOOLS={
 };
 let tool='img2pdf',items=[],results=[],busy=false;
 const T=()=>TOOLS[tool];
-
 function selectTool(k){
   if(busy)return;tool=k;clearItems();clearRes();history.replaceState(null,'','#'+k);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
@@ -171,8 +177,6 @@ function selectTool(k){
 $('tabs').innerHTML=Object.keys(TOOLS).map(k=>'<button data-k="'+k+'">'+TOOLS[k].n+'</button>').join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)selectTool(b.dataset.k)};
 $('opts').addEventListener('input',e=>{const r=e.target;if(r.type==='range')r.parentElement.querySelector('.rv').textContent=r.value});
-
-/* files */
 function clearItems(){items.forEach(i=>i.url&&URL.revokeObjectURL(i.url));items=[];renderList()}
 function renderList(){
   $('list').innerHTML=items.map((it,i)=>'<div class="it">'+(it.url?'<img src="'+it.url+'" alt="">':'<div class="ic">📄</div>')+
@@ -203,8 +207,6 @@ const dz=$('dz');
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});
 dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');addFiles(e.dataTransfer.files)});
-
-/* results */
 function clearRes(){results.forEach(r=>URL.revokeObjectURL(r.url));results=[];$('res').hidden=true;$('rl').innerHTML=''}
 const add=(name,blob,note)=>results.push({name,blob,note,url:URL.createObjectURL(blob)});
 function showRes(){
@@ -225,13 +227,11 @@ $('go').onclick=async()=>{
   catch(e){console.error(e);toast(e.message||'Kuch galat ho gaya',4500);$('st').textContent=''}
   busy=false;$('go').disabled=false;showRes();
 };
-
-/* converters */
 async function img2pdf(){
   await need('pdflib');const {PDFDocument}=PDFLib,doc=await PDFDocument.create(),o=getO(),mg=+o.m;
   for(let i=0;i<items.length;i++){
     await prog(i,items.length,'Image jodi ja rahi hai');
-    const c=toCanvas(await bmp(items[i].file),3000,true),img=await doc.embedJpg(new Uint8Array(await (await tb(c,'image/jpeg',+o.q)).arrayBuffer()));
+    const c=maybeWM(toCanvas(await bmp(items[i].file),3000,true)),img=await doc.embedJpg(new Uint8Array(await (await tb(c,'image/jpeg',+o.q)).arrayBuffer()));
     let pw,ph;
     if(o.s==='fit'){pw=img.width+2*mg;ph=img.height+2*mg}
     else{[pw,ph]=o.s==='letter'?[612,792]:[595.28,841.89];if(o.r==='l'||(o.r==='auto'&&img.width>img.height))[pw,ph]=[ph,pw]}
@@ -247,14 +247,14 @@ async function pdf2img(){
     const pg=await pdf.getPage(idx[n]+1),v1=pg.getViewport({scale:1}),sc=Math.min(+o.s*1.4,Math.sqrt(16e6/(v1.width*v1.height))),vp=pg.getViewport({scale:sc}),c=cvs(vp.width|0,vp.height|0),x=c.getContext('2d');
     if(o.f!=='png'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
     await pg.render({canvasContext:x,viewport:vp}).promise;
-    const b=await tb(c,mime,.92);add(base()+'-page'+(idx[n]+1)+'.'+extOf(b.type),b);c.width=c.height=0;
+    maybeWM(c);const b=await tb(c,mime,.92);add(base()+'-page'+(idx[n]+1)+'.'+extOf(b.type),b);c.width=c.height=0;
   }
 }
 async function imgconv(){
   const o=getO(),mime='image/'+o.f,mw=parseInt(o.w)||0;
   for(let i=0;i<items.length;i++){
     await prog(i,items.length,'Convert ho rahi hai');
-    const b=await bmp(items[i].file),c=toCanvas(b,mw||Math.max(b.w,b.h),o.f!=='png'),out=await tb(c,mime,+o.q);
+    const b=await bmp(items[i].file),c=maybeWM(toCanvas(b,mw||Math.max(b.w,b.h),o.f!=='png')),out=await tb(c,mime,+o.q);
     add(items[i].name.replace(/\.[^.]+$/,'')+'.'+extOf(out.type),out);
   }
 }
@@ -286,7 +286,7 @@ async function compress(){
     await prog(i-1,pdf.numPages,'Page '+i);
     const pg=await pdf.getPage(i),v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:sc}),c=cvs(vp.width|0,vp.height|0),x=c.getContext('2d');
     x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;
-    const im=await out.embedJpg(new Uint8Array(await (await tb(c,'image/jpeg',qq)).arrayBuffer()));
+    maybeWM(c);const im=await out.embedJpg(new Uint8Array(await (await tb(c,'image/jpeg',qq)).arrayBuffer()));
     out.addPage([v1.width,v1.height]).drawImage(im,{x:0,y:0,width:v1.width,height:v1.height});c.width=c.height=0;
   }
   const b=new Blob([await out.save()],{type:'application/pdf'}),old=items[0].file.size;
@@ -302,7 +302,6 @@ async function pdf2text(){
   if(!t.replace(/--- Page \d+ ---|\s/g,''))throw new Error('Is PDF mein text nahi mila. Scanned PDF ke liye Scanner ka OCR use karo.');
   add(base()+'.txt',new Blob([t],{type:'text/plain;charset=utf-8'}));
 }
-
 selectTool(TOOLS[location.hash.slice(1)]?location.hash.slice(1):'img2pdf');
 </script>
 </body>
