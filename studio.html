@@ -4,15 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Online Photo Editor - Image Editing, Poster Maker | Sovienter Studio</title>
-<meta name="description" content="Free online photo editor. Poster banao, photo edit karo, AI image banao, text aur sticker lagao. No signup, browser me kaam karta hai.">
-<link rel="canonical" href="https://sovienter.com/studio.html">
 <meta name="theme-color" content="#2447f5">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sovienter.com/studio.html">
-<meta property="og:title" content="Free Online Photo Editor & Poster Maker | Sovienter Studio">
-<meta property="og:description" content="Photo editing, AI image, poster maker, text sticker. Free aur fast.">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sovienter Studio","url":"https://sovienter.com/studio.html","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online photo editor, poster maker, AI image generator."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8868176878203275" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Playfair+Display:wght@400;700&family=Bebas+Neue&family=Pacifico&family=Noto+Sans+Devanagari:wght@400;700&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
@@ -44,14 +36,10 @@ textarea{width:100%;height:70px;background:#10161b;color:var(--ink);border:1px s
 .sw{width:38px;height:38px;border-radius:8px;padding:0}
 .chip.on{background:var(--acc);border-color:var(--acc)}
 #msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:9px 16px;border-radius:8px;display:none;z-index:9;max-width:90%;text-align:center}
-.adbox{max-width:900px;margin:8px auto 0;padding:0 10px;text-align:center;min-height:60px}
-.adbox ins{display:block}
 footer{background:var(--pn);border-top:1px solid var(--line);padding:8px 10px;color:var(--mut);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 footer a{color:var(--mut);text-decoration:none}footer a:hover{color:#6f8bff}
 footer b{color:#6f8bff}
 .chk{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px}
-.seo{max-width:900px;margin:0 auto;padding:14px;color:var(--mut);font-size:14px;line-height:1.7}
-.seo b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -69,9 +57,7 @@ footer b{color:#6f8bff}
 <nav id="tabs">
   <button data-t="add" class="on">➕ Add</button><button data-t="ai">✨ AI</button><button data-t="edit">🎚 Edit</button><button data-t="save">⬇ Save</button>
 </nav>
-<div class="adbox"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8868176878203275" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div>
 <footer><span><b>sovienter.com</b> | Sovienter Studio</span><span><a href="index.html">Scanner</a> · <a href="converter.html">Converter</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@sovienter.com">contact@sovienter.com</a></span></footer>
-<div class="seo"><b>Free Online Photo Editor - Sovienter Studio</b><br>Poster maker, photo editing, AI image generator, text aur sticker editor sab yahi free milega. Instagram post, story, YouTube thumbnail aur visiting card banao bina sign-up ke. Saara kaam browser me hota hai, file upload nahi hoti.</div>
 <div id="msg" role="status"></div>
 
 <script>
@@ -119,7 +105,7 @@ function addShape(k){
 const addEmoji=e=>put(new fabric.Text(e,{left:W/2,top:H/2,originX:'center',originY:'center',fontSize:180*S()}));
 function up(inp){
   const f=inp.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>fabric.Image.fromURL(r.result,img=>{if(!img||!img.width){toast('Ye photo open nahi hui');return}const s=Math.min(W*.8/img.width,H*.8/img.height);img.set({scaleX:s,scaleY:s,left:W/2,top:H/2,originX:'center',originY:'center'});put(img)});
+  r.onload=()=>fabric.Image.fromURL(r.result,img=>{const s=Math.min(W*.8/img.width,H*.8/img.height);img.set({scaleX:s,scaleY:s,left:W/2,top:H/2,originX:'center',originY:'center'});put(img)});
   r.readAsDataURL(f);inp.value='';
 }
 function bgGrad(a,b){
@@ -180,7 +166,7 @@ function drawWM(c){
 }
 function withWM(dataUrl,cb){
   if(!wmOn){cb(dataUrl);return}
-  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);drawWM(c);cb(c.toDataURL('image/jpeg',.92))};img.onerror=()=>cb(dataUrl);img.src=dataUrl;
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);drawWM(c);cb(c.toDataURL('image/jpeg',.92))};img.src=dataUrl;
 }
 function ex(fmt){
   cv.discardActiveObject();cv.renderAll();
@@ -230,7 +216,7 @@ function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 fit();setTab('add');snap();
 try{const d=sessionStorage.getItem('sov_img');if(d){sessionStorage.removeItem('sov_img');
-  fabric.Image.fromURL(d,img=>{if(!img||!img.width)return;if(img.height>img.width*1.2){W=794;H=1123;$('size').value='794x1123';fit()}
+  fabric.Image.fromURL(d,img=>{if(img.height>img.width*1.2){W=794;H=1123;$('size').value='794x1123';fit()}
     const s=Math.min(W*.92/img.width,H*.92/img.height);img.set({scaleX:s,scaleY:s,left:W/2,top:H/2,originX:'center',originY:'center'});
     cv.add(img);cv.sendToBack();cv.requestRenderAll();toast('Scan Studio mein aa gaya')})}}catch(e){}
 </script>
