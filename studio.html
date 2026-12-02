@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sovienter Studio</title>
+<title>Free Online Photo Editor - Image Editing, Poster Maker, Video Editor | Sovienter Studio</title>
+<meta name="description" content="Free online photo editor. Poster banao, photo edit karo, AI image banao, video me song dalo, slow motion karo. No signup, browser me kaam karta hai.">
+<link rel="canonical" href="https://sovienter.com/studio.html">
 <meta name="theme-color" content="#2447f5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sovienter.com/studio.html">
+<meta property="og:title" content="Free Online Photo Editor & Video Editor | Sovienter Studio">
+<meta property="og:description" content="Poster maker, photo editing, AI image, video me song aur slow motion. Free.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sovienter Studio","url":"https://sovienter.com/studio.html","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online photo editor, poster maker, AI image generator, video editor with song and slow motion."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8868176878203275" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Playfair+Display:wght@400;700&family=Bebas+Neue&family=Pacifico&family=Noto+Sans+Devanagari:wght@400;700&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
@@ -22,7 +30,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #6f8bff;outline-offs
 .p{background:var(--acc);border-color:var(--acc);color:#fff}
 #work{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;padding:10px}
 .sheet{box-shadow:0 6px 30px rgba(0,0,0,.5)}
-#panel{background:var(--pn);border-top:1px solid var(--line);max-height:38vh;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:9px}
+#panel{background:var(--pn);border-top:1px solid var(--line);max-height:42vh;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:9px}
 #tabs{display:flex;background:var(--pn);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 #tabs button{flex:1;border:0;border-radius:0;background:none;justify-content:center;padding:12px 4px;color:var(--mut)}
 #tabs button.on{color:#fff;box-shadow:inset 0 2px 0 #6f8bff}
@@ -31,6 +39,7 @@ b.h{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.5px
 label.s{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;width:100%}
 input[type=range]{width:100%;accent-color:#6f8bff}
 input[type=color]{width:42px;height:36px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px}
+input[type=text]{width:100%;background:#10161b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
 textarea{width:100%;height:70px;background:#10161b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
 .hint{color:var(--mut);margin:4px 0}
 .sw{width:38px;height:38px;border-radius:8px;padding:0}
@@ -40,6 +49,9 @@ footer{background:var(--pn);border-top:1px solid var(--line);padding:8px 10px;co
 footer a{color:var(--mut);text-decoration:none}footer a:hover{color:#6f8bff}
 footer b{color:#6f8bff}
 .chk{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px}
+.seo{max-width:900px;margin:0 auto;padding:16px;color:var(--mut);font-size:14px;line-height:1.7}
+.seo b{color:var(--ink)}
+video{width:100%;max-height:260px;background:#000;border-radius:8px}
 </style>
 </head>
 <body>
@@ -55,10 +67,13 @@ footer b{color:#6f8bff}
 <div id="work"><div class="sheet"><canvas id="c"></canvas></div></div>
 <div id="panel"></div>
 <nav id="tabs">
-  <button data-t="add" class="on">➕ Add</button><button data-t="ai">✨ AI</button><button data-t="edit">🎚 Edit</button><button data-t="save">⬇ Save</button>
+  <button data-t="add" class="on">➕ Add</button><button data-t="ai">✨ AI</button><button data-t="edit">🎚 Edit</button><button data-t="video">🎬 Video</button><button data-t="save">⬇ Save</button>
 </nav>
 <footer><span><b>sovienter.com</b> | Sovienter Studio</span><span><a href="index.html">Scanner</a> · <a href="converter.html">Converter</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@sovienter.com">contact@sovienter.com</a></span></footer>
+<div class="seo"><b>Free Online Photo Editor aur Video Editor - Sovienter Studio</b><br>Sovienter Studio ek free online photo editor hai. Poster maker, visiting card, Instagram post, YouTube thumbnail aur AI image generator sab yahi milega. Video editor me aap video trim kar sakte ho, song add kar sakte ho, slow motion aur fast motion kar sakte ho, text aur filter laga sakte ho. Saara kaam browser me hota hai, file upload nahi hoti. Koi sign-up nahi, bilkul free.</div>
 <div id="msg" role="status"></div>
+<video id="vv" playsinline crossorigin="anonymous" style="display:none"></video>
+<audio id="aa" crossorigin="anonymous" style="display:none"></audio>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -178,6 +193,68 @@ function ex(fmt){
 }
 function fresh(){if(!confirm('Poora design clear karna hai?'))return;lock=true;cv.clear();cv.setBackgroundColor('#fff');lock=false;cv.renderAll();snap()}
 const rng=(l,min,max,step,val,fn)=>'<div style="width:100%"><label class="s">'+l+'<span>'+(+val).toFixed(2).replace(/\.?0+$/,'')+'</span></label><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" oninput="'+fn+'"></div>';
+
+/* ===== VIDEO EDITOR ===== */
+let vStart=0,vEnd=0,vSpeed=1,vText='',vFilter='none',vVol=1,aVol=1,vRec=null,vChunks=[],vStream=null;
+const vv=$('vv'),aa=$('aa');
+function vLoad(inp){
+  const f=inp.files[0];if(!f)return;
+  vv.src=URL.createObjectURL(f);vv.style.display='block';vv.controls=true;
+  vv.onloadedmetadata=()=>{vEnd=vv.duration;vStart=0;setTab('video');toast('Video aa gaya. Ab trim, speed aur song set karo.')};
+  inp.value='';
+}
+function aLoad(inp){
+  const f=inp.files[0];if(!f)return;
+  aa.src=URL.createObjectURL(f);aa.loop=true;toast('Song aa gaya. Video ke saath chalega.');
+  inp.value='';
+}
+function vApply(){
+  if(!vv.duration)return;
+  vv.playbackRate=vSpeed;vv.volume=vVol;
+  vv.style.filter=vFilter==='bw'?'grayscale(1) contrast(1.1)':vFilter==='bright'?'brightness(1.2) contrast(1.1)':vFilter==='warm'?'sepia(.4) saturate(1.3)':'none';
+  if(vv.currentTime<vStart||vv.currentTime>=vEnd)vv.currentTime=vStart;
+}
+vv.addEventListener('timeupdate',()=>{if(vv.currentTime>=vEnd){vv.pause();if(aa.src)aa.pause()}});
+async function vExport(){
+  if(!vv.duration){toast('Pehle video upload karo');return}
+  if(vRec){toast('Pehle wala export chal raha hai');return}
+  toast('Video export ho raha hai... video chalegi, mat roko',0);
+  const scale=Math.min(1,720/Math.max(vv.videoWidth||720,vv.videoHeight||720));
+  const c=document.createElement('canvas');c.width=Math.round((vv.videoWidth||720)*scale);c.height=Math.round((vv.videoHeight||720)*scale);
+  const x=c.getContext('2d');
+  const stream=c.captureStream(30);
+  let actx=null,dest=null;
+  try{
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    dest=actx.createMediaStreamDestination();
+    const vs=actx.createMediaElementSource(vv),as=aa.src?actx.createMediaElementSource(aa):null;
+    const vg=actx.createGain();vg.gain.value=vVol;vs.connect(vg);vg.connect(dest);
+    if(as){const ag=actx.createGain();ag.gain.value=aVol;as.connect(ag);ag.connect(dest)}
+    dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  }catch(e){}
+  vChunks=[];vRec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});
+  vRec.ondataavailable=e=>e.data.size&&vChunks.push(e.data);
+  vRec.onstop=()=>{
+    const b=new Blob(vChunks,{type:'video/webm'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='sovienter-video.webm';a.click();
+    hideToast();toast('Video ban gaya, download ho raha hai');
+    vRec=null;if(actx)actx.close();
+  };
+  const draw=()=>{
+    if(!vRec)return;
+    x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+    x.drawImage(vv,0,0,c.width,c.height);
+    if(vText){x.font='700 '+Math.round(c.height*.07)+'px Poppins, sans-serif';x.textAlign='center';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=10;x.fillStyle='#fff';x.fillText(vText,c.width/2,c.height*.9)}
+    if(wmOn){x.font='700 '+Math.max(12,Math.round(c.width*.02))+'px sans-serif';x.textAlign='right';x.fillStyle='rgba(255,255,255,.85)';x.fillText('sovienter.com',c.width-12,24)}
+    requestAnimationFrame(draw);
+  };
+  vv.currentTime=vStart;await vv.play().catch(()=>{});
+  if(aa.src){aa.currentTime=0;aa.play().catch(()=>{})}
+  vRec.start(200);draw();
+  const dur=(vEnd-vStart)/vSpeed*1000;
+  setTimeout(()=>{if(vRec&&vRec.state!=='inactive')vRec.stop();vv.pause();aa.pause()},dur+500);
+}
+
 $('panel').addEventListener('input',e=>{const t=e.target,l=t.previousElementSibling;if(t.type==='range'&&l&&l.lastChild)l.lastChild.textContent=t.value});
 const TABS={
   add:()=>'<b class="h">Text</b><div class="grid"><button onclick="addText(\'Heading likho\',110,\'bold\')">Heading</button><button onclick="addText(\'Subheading\',64,\'normal\')">Subheading</button><button onclick="addText(\'Yahan text likho\',40,\'normal\')">Body</button></div>'
@@ -210,13 +287,28 @@ const TABS={
       +'<div class="grid"><button onclick="layer(\'front\')">⬆ Aage</button><button onclick="layer(\'back\')">⬇ Peeche</button><button onclick="layer(\'dup\')">⎘ Copy</button><button onclick="layer(\'flip\')">⇋ Flip</button><button onclick="layer(\'del\')">🗑 Delete</button></div>';
     return h;
   },
+  video:()=>{
+    const d=vv.duration||0;
+    return '<b class="h">🎬 Video Editor</b>'
+    +'<video id="vprev" controls playsinline style="display:'+(vv.src?'block':'none')+'" src="'+(vv.src||'')+'"></video>'
+    +'<div class="grid"><label class="btn p">🎥 Video chuno<input type="file" accept="video/*" hidden onchange="vLoad(this)"></label>'
+    +'<label class="btn">🎵 Song chuno<input type="file" accept="audio/*,video/*" hidden onchange="aLoad(this)"></label></div>'
+    +(d?rng('Trim start (sec)',0,d,.1,vStart,'vStart=+this.value;vApply()')+rng('Trim end (sec)',0,d,.1,vEnd,'vEnd=+this.value;vApply()'):'<p class="hint">Video chuno, phir trim, speed aur song set karo.</p>')
+    +'<b class="h">Speed (Slow / Fast)</b><div class="grid">'+[['0.25','0.25x Slow'],['0.5','0.5x Slow'],['1','Normal'],['1.5','1.5x Fast'],['2','2x Fast']].map(s=>'<button class="chip'+(vSpeed==s[0]?' on':'')+'" onclick="vSpeed='+s[0]+';vApply();setTab(\'video\')">'+s[1]+'</button>').join('')+'</div>'
+    +'<b class="h">Filter</b><div class="grid">'+[['none','Original'],['bw','B&W'],['bright','Bright'],['warm','Warm']].map(s=>'<button class="chip'+(vFilter===s[0]?' on':'')+'" onclick="vFilter=\''+s[0]+'\';vApply();setTab(\'video\')">'+s[1]+'</button>').join('')+'</div>'
+    +rng('Video awaz',0,1,.05,vVol,'vVol=+this.value;vApply()')+rng('Song awaz',0,1,.05,aVol,'aVol=+this.value')
+    +'<input type="text" placeholder="Video par text likho (jaise naam)" value="'+vText.replace(/"/g,'&quot;')+'" oninput="vText=this.value">'
+    +'<div class="grid"><button onclick="vApply();vv.play();if(aa.src)aa.play()">▶ Preview</button><button onclick="vv.pause();aa.pause()">⏸ Roko</button></div>'
+    +'<button class="p" onclick="vExport()">⬇ Video Export karo (WebM)</button>'
+    +'<p class="hint">Export me video chalegi, phone mat roko. 2 minute se lambi video phone pe slow hogi. Slow motion me song bhi slow hoga, ye normal hai.</p>';
+  },
   save:()=>'<b class="h">Download</b><label class="chk"><input type="checkbox" '+(wmOn?'checked':'')+' onchange="wmOn=this.checked"> sovienter.com watermark (side me)</label><div class="grid"><button class="p" onclick="ex(\'png\')">⬇ PNG</button><button onclick="ex(\'jpg\')">⬇ JPG</button><button onclick="ex(\'pdf\')">⬇ PDF</button></div><div class="grid"><button onclick="fresh()">🆕 Naya design</button></div><p class="hint">Size: '+W+' × '+H+' px</p>'
 };
-function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('panel').innerHTML=TABS[t]()}
+function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('panel').innerHTML=TABS[t]();if(t==='video'){const p=$('vprev');if(p&&vv.src){p.src=vv.src;p.currentTime=vv.currentTime||0}}}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 fit();setTab('add');snap();
 try{const d=sessionStorage.getItem('sov_img');if(d){sessionStorage.removeItem('sov_img');
-  fabric.Image.fromURL(d,img=>{if(img.height>img.width*1.2){W=794;H=1123;$('size').value='794x1123';fit()}
+  fabric.Image.fromURL(d,img=>{if(!img||!img.width)return;if(img.height>img.width*1.2){W=794;H=1123;$('size').value='794x1123';fit()}
     const s=Math.min(W*.92/img.width,H*.92/img.height);img.set({scaleX:s,scaleY:s,left:W/2,top:H/2,originX:'center',originY:'center'});
     cv.add(img);cv.sendToBack();cv.requestRenderAll();toast('Scan Studio mein aa gaya')})}}catch(e){}
 </script>
