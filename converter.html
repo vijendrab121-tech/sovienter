@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sovienter Converter - Image to PDF, PDF to JPG, Merge, Split, Compress | Free</title>
-<meta name="description" content="Free online converter: Image se PDF, PDF se JPG/PNG, JPG PNG WebP convert, PDF merge, split, compress aur PDF se text. Sab kuch aapke browser mein, file upload nahi hoti.">
+<title>Free Image to PDF Converter - PDF to JPG, JPG to PNG | Sovienter</title>
+<meta name="description" content="Free online converter: Image to PDF, PDF to JPG PNG, JPG to PNG WebP convert, PDF merge, split, compress aur PDF to text. Files browser me convert hoti hain, upload nahi hoti.">
+<link rel="canonical" href="https://sovienter.com/converter.html">
 <meta name="theme-color" content="#ff5a1f">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sovienter.com/converter.html">
+<meta property="og:title" content="Free Image to PDF Converter - PDF to JPG | Sovienter">
+<meta property="og:description" content="Image to PDF, PDF to JPG, JPG to PNG, Merge, Split, Compress. Free aur fast.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sovienter Converter","url":"https://sovienter.com/converter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free Image to PDF, PDF to JPG, JPG to PNG converter, PDF merge split compress."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8868176878203275" crossorigin="anonymous"></script>
 <script>
 if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
@@ -14,6 +21,7 @@ if (location.protocol !== 'https:' && location.hostname !== 'localhost' && locat
 </script>
 <style>
 :root{--bg:#f5f3ee;--pn:#fffefb;--ink:#101828;--mut:#5b6472;--line:#e4dfd3;--acc:#ff5a1f;--soft:#fff1e8}
+@media(pers-color-scheme:dark){:root{--bg:#0d1117;--pn:#161b22;--ink:#e8edf3;--mut:#93a0ae;--line:#2a323c;--acc:#ff7a45;--soft:#2a1a12}}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1117;--pn:#161b22;--ink:#e8edf3;--mut:#93a0ae;--line:#2a323c;--acc:#ff7a45;--soft:#2a1a12}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -57,6 +65,10 @@ progress{width:100%;accent-color:var(--acc)}
 .res .btn{padding:7px 11px}
 .note{font-size:13px;color:var(--mut)}
 .chk{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px}
+.seo-text{color:var(--mut);font-size:14.5px;line-height:1.7}
+.seo-text b{color:var(--ink)}
+section.sec{max-width:760px;margin:26px auto 0;padding:0 14px}
+.sec h2{font-size:clamp(20px,4vw,26px);margin:0 0 12px;letter-spacing:-.02em}
 footer{max-width:900px;margin:30px auto 0;padding:18px 14px 26px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
 .f-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 .f-links{display:flex;flex-wrap:wrap;gap:14px}.f-links a{text-decoration:none}.f-links a:hover{color:var(--acc);text-decoration:underline}
@@ -90,6 +102,12 @@ footer{max-width:900px;margin:30px auto 0;padding:18px 14px 26px;border-top:1px 
   </div>
   <p class="note">Word, Excel ya PowerPoint conversion ke liye server chahiye, wo abhi is page mein nahi hai. Scanned PDF se text nikalna ho to <a href="/">Scanner ka OCR</a> use karo.</p>
 </main>
+<section class="sec"><h2>Free Online Converter - Image to PDF, PDF to JPG kaise kare?</h2>
+  <div class="card seo-text">
+    <p><b>Sovienter Converter</b> ek free online file converter hai. Aap <b>Image to PDF converter</b> se JPG, PNG, WebP photos ko ek PDF me jod sakte ho, <b>PDF to JPG converter</b> se PDF ke har page ko image bana sakte ho, aur <b>JPG to PNG converter</b> se image ka format badal sakte ho. Iske alawa <b>PDF merge, PDF split aur PDF compress</b> bhi yahi free milta hai.</p>
+    <p>Kaise use kare: Tool chuno, file daalo, option select karo aur Convert dabao. Saara kaam <b>aapke browser me hota hai</b>, file server pe upload nahi hoti, isiliye ye fast bhi hai aur private bhi. Koi sign-up nahi, koi limit nahi.</p>
+  </div>
+</section>
 <footer>
   <div class="f-grid">
     <div><b style="color:var(--acc);font-size:16px">sovienter.com</b><p style="margin:6px 0 0;max-width:420px">Sovienter Converter - Free Image to PDF, PDF to JPG, Merge, Split, Compress.</p></div>
@@ -103,8 +121,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sz=b=>b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
 const toast=(t,ms=2800)=>{const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(m.t);m.t=setTimeout(()=>m.style.display='none',ms)};
-const cvs=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const tb=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+const cvs=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c};
+const tb=(c,t,q)=>new Promise(r=>{try{c.toBlob(r,t,q)}catch(e){r(null)}});
 const extOf=m=>({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[m]||'png');
 function drawWM(c){
   const x=c.getContext('2d'),fs=Math.max(13,Math.round(c.width*.02)),pad=Math.round(fs*.7),t='sovienter.com';
@@ -208,7 +226,7 @@ dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')})
 dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');addFiles(e.dataTransfer.files)});
 function clearRes(){results.forEach(r=>URL.revokeObjectURL(r.url));results=[];$('res').hidden=true;$('rl').innerHTML=''}
-const add=(name,blob,note)=>results.push({name,blob,note,url:URL.createObjectURL(blob)});
+const add=(name,blob,note)=>{if(!blob)throw new Error('File ban nahi payi: '+name);results.push({name,blob,note,url:URL.createObjectURL(blob)})};
 function showRes(){
   if(!results.length)return;
   $('rl').innerHTML=results.map(r=>'<div class="res">'+(r.blob.type.startsWith('image/')?'<img src="'+r.url+'" alt="">':'<div class="ic" style="width:44px;height:44px;display:grid;place-items:center;font-size:22px">📄</div>')+
@@ -231,7 +249,9 @@ async function img2pdf(){
   await need('pdflib');const {PDFDocument}=PDFLib,doc=await PDFDocument.create(),o=getO(),mg=+o.m;
   for(let i=0;i<items.length;i++){
     await prog(i,items.length,'Image jodi ja rahi hai');
-    const c=maybeWM(toCanvas(await bmp(items[i].file),3000,true)),img=await doc.embedJpg(new Uint8Array(await (await tb(c,'image/jpeg',+o.q)).arrayBuffer()));
+    const c=maybeWM(toCanvas(await bmp(items[i].file),3000,true)),jb=await tb(c,'image/jpeg',+o.q);
+    if(!jb)throw new Error('Image convert nahi hui: '+items[i].name);
+    const img=await doc.embedJpg(new Uint8Array(await jb.arrayBuffer()));
     let pw,ph;
     if(o.s==='fit'){pw=img.width+2*mg;ph=img.height+2*mg}
     else{[pw,ph]=o.s==='letter'?[612,792]:[595.28,841.89];if(o.r==='l'||(o.r==='auto'&&img.width>img.height))[pw,ph]=[ph,pw]}
@@ -247,7 +267,7 @@ async function pdf2img(){
     const pg=await pdf.getPage(idx[n]+1),v1=pg.getViewport({scale:1}),sc=Math.min(+o.s*1.4,Math.sqrt(16e6/(v1.width*v1.height))),vp=pg.getViewport({scale:sc}),c=cvs(vp.width|0,vp.height|0),x=c.getContext('2d');
     if(o.f!=='png'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
     await pg.render({canvasContext:x,viewport:vp}).promise;
-    maybeWM(c);const b=await tb(c,mime,.92);add(base()+'-page'+(idx[n]+1)+'.'+extOf(b.type),b);c.width=c.height=0;
+    maybeWM(c);const b=await tb(c,mime,.92);if(!b)throw new Error('Page '+(idx[n]+1)+' image nahi ban paya');add(base()+'-page'+(idx[n]+1)+'.'+extOf(b.type),b);c.width=c.height=0;
   }
 }
 async function imgconv(){
@@ -255,6 +275,7 @@ async function imgconv(){
   for(let i=0;i<items.length;i++){
     await prog(i,items.length,'Convert ho rahi hai');
     const b=await bmp(items[i].file),c=maybeWM(toCanvas(b,mw||Math.max(b.w,b.h),o.f!=='png')),out=await tb(c,mime,+o.q);
+    if(!out)throw new Error('Convert nahi hui: '+items[i].name);
     add(items[i].name.replace(/\.[^.]+$/,'')+'.'+extOf(out.type),out);
   }
 }
@@ -286,7 +307,8 @@ async function compress(){
     await prog(i-1,pdf.numPages,'Page '+i);
     const pg=await pdf.getPage(i),v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:sc}),c=cvs(vp.width|0,vp.height|0),x=c.getContext('2d');
     x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;
-    maybeWM(c);const im=await out.embedJpg(new Uint8Array(await (await tb(c,'image/jpeg',qq)).arrayBuffer()));
+    maybeWM(c);const jb=await tb(c,'image/jpeg',qq);if(!jb)throw new Error('Page '+i+' compress nahi hua');
+    const im=await out.embedJpg(new Uint8Array(await jb.arrayBuffer()));
     out.addPage([v1.width,v1.height]).drawImage(im,{x:0,y:0,width:v1.width,height:v1.height});c.width=c.height=0;
   }
   const b=new Blob([await out.save()],{type:'application/pdf'}),old=items[0].file.size;
@@ -297,7 +319,7 @@ async function pdf2text(){
   for(let i=1;i<=pdf.numPages;i++){
     await prog(i-1,pdf.numPages,'Page '+i);
     const tc=await(await pdf.getPage(i)).getTextContent();
-    t+='--- Page '+i+' ---\n'+tc.items.map(s=>s.str+(s.hasEOL?'\n':' ')).join('')+'\n\n';
+    t+='--- Page '+i+' ---\n'+tc.items.map(s=>(s.str||'')+(s.hasEOL?'\n':' ')).join('')+'\n\n';
   }
   if(!t.replace(/--- Page \d+ ---|\s/g,''))throw new Error('Is PDF mein text nahi mila. Scanned PDF ke liye Scanner ka OCR use karo.');
   add(base()+'.txt',new Blob([t],{type:'text/plain;charset=utf-8'}));
