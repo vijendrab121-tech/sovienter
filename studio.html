@@ -1,96 +1,145 @@
-cd /mnt/user-data/outputs && python3 - <<'PYEOF'
-import re
-s=open('studio.html',encoding='utf-8').read()
-def rep(a,b,cnt=1):
-    global s
-    assert s.count(a)==cnt,(a[:70],s.count(a))
-    s=s.replace(a,b)
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online Photo Editor - Crop, Background Change | Sovienter Studio</title>
+<meta name="theme-color" content="#2447f5">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8868176878203275" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141a20;color:#eaf0f5;font-family:system-ui,sans-serif}
+header{background:#1d262e;padding:10px;display:flex;justify-content:space-between;align-items:center}
+header b span{color:#6f8bff}
+button,select,label.btn{background:#26323c;color:#fff;border:1px solid #2d3944;border-radius:8px;padding:9px 12px;cursor:pointer}
+.p{background:#2447f5}
+#wrap{max-width:900px;margin:auto;padding:12px}
+#canvasBox{background:#000;border-radius:10px;min-height:300px;display:grid;place-items:center;overflow:hidden}
+canvas{max-width:100%;max-height:60vh}
+.panel{background:#1d262e;border-radius:10px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{color:#93a2b0;font-size:13px}
+input[type=range]{width:100%}
+input[type=color]{width:50px;height:38px;background:none;border:1px solid #2d3944;border-radius:8px}
+#msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:9px 16px;border-radius:8px;display:none;z-index:9}
+footer{text-align:center;color:#93a2b0;font-size:12px;padding:12px}
+</style>
+</head>
+<body>
+<header><b><span>Sovienter</span> Studio</b><span><a href="index.html" style="color:#93a2b0">Scanner</a></span></header>
+<div id="wrap">
+<div id="canvasBox"><canvas id="c" width="800" height="800"></canvas></div>
 
-# ---- head / layout (keeps your AdSense) ----
-rep('<title>Sovienter Studio</title>','<title>Free Online Photo Editor - Image Editing, Poster Maker | Sovienter Studio</title>\n<meta name="theme-color" content="#2447f5">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8868176878203275" crossorigin="anonymous"></script>')
-rep('header b{font-size:16px;margin-right:auto}','header b{font-size:16px;margin-right:auto;white-space:nowrap}header .btn,header button,header select{padding:7px 10px;white-space:nowrap}header select{max-width:150px}')
-rep('.hint{color:var(--mut);margin:4px 0}','.hint{color:var(--mut);margin:4px 0}.chk{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px}\nfooter{background:var(--pn);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:12px;display:flex;gap:10px;justify-content:space-between;white-space:nowrap;overflow-x:auto}footer a{color:var(--mut);text-decoration:none}footer a:hover{color:#6f8bff}footer b{color:#6f8bff}')
-rep('title="Document scanner">📄 Scanner</a>','title="Document scanner" aria-label="Scanner">📄</a>')
-rep('<div id="msg" role="status"></div>','<footer><span><b>sovienter.com</b></span><span><a href="index.html">Scanner</a> · <a href="converter.html">Converter</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span></footer>\n<div id="msg" role="status"></div>')
+<div class="panel">
+<div class="row">
+<label class="btn">🖼 Photo Upload<input type="file" accept="image/*" hidden id="file"></label>
+<button onclick="rotateImg()">⟳ Rotate</button>
+<button onclick="resetImg()">↶ Reset</button>
+</div>
 
-# ---- history: images stored once, not copied 25 times ----
-rep("let wmOn=true,W=1080","let uidc=0;const store={};\nlet wmOn=true,W=1080")
-rep("function snap(){if(lock)return;hist=hist.slice(0,hi+1);hist.push(JSON.stringify({c:cv.toJSON(['fx']),W,H}));if(hist.length>40)hist.shift();hi=hist.length-1}",
-"""function ser(){const j=cv.toJSON(['fx','uid']),ob=cv.getObjects();
-  j.objects.forEach((jo,i)=>{if(jo.type==='image'){const o=ob[i];if(!o.uid)o.uid=++uidc;if(!store[o.uid])store[o.uid]=jo.src;jo.src='@'+o.uid;jo.uid=o.uid}});
-  return JSON.stringify({c:j,W,H})}
-function snap(){if(lock)return;try{hist=hist.slice(0,hi+1);hist.push(ser());if(hist.length>25)hist.shift();hi=hist.length-1}catch(e){console.error(e)}}""")
-rep("function restore(s){lock=true;const o=JSON.parse(s);W=o.W;H=o.H;cv.loadFromJSON(o.c,()=>{fit();cv.renderAll();lock=false;setTab(tab)})}",
-"""function restore(s){lock=true;
-  try{const o=JSON.parse(s);o.c.objects.forEach(jo=>{if(jo.type==='image'&&/^@/.test(jo.src))jo.src=store[jo.src.slice(1)]});
-    W=o.W;H=o.H;cv.loadFromJSON(o.c,()=>{fit();cv.renderAll();lock=false;setTab(tab)})}
-  catch(e){lock=false;console.error(e);toast('Undo nahi ho paya')}}""")
+<b style="color:#93a2b0;font-size:12px">CROP</b>
+<div class="row">
+<button onclick="setCrop('square')">Square 1:1</button>
+<button onclick="setCrop('story')">Story 9:16</button>
+<button onclick="setCrop('wide')">Wide 16:9</button>
+<button onclick="setCrop('free')">Free / Full</button>
+</div>
 
-# ---- AI / canvas images: encode once, lazily ----
-rep("c.getContext('2d').drawImage(e,0,0);return new fabric.Image(c)};",
-    "c.getContext('2d').drawImage(e,0,0);const im=new fabric.Image(c);im.getSrc=function(){return this._durl||(this._durl=c.toDataURL('image/jpeg',.88))};return im};")
+<b style="color:#93a2b0;font-size:12px">BACKGROUND</b>
+<div class="row">
+<input type="color" id="bgColor" value="#ffffff">
+<button onclick="setBg('color')">Color Lagao</button>
+<button onclick="setBg('white')">White</button>
+<button onclick="setBg('black')">Black</button>
+<button onclick="setBg('blur')">Blur Background</button>
+<button onclick="setBg('none')">Hatao</button>
+</div>
 
-# ---- photo upload: shrink big photos ----
-i=s.index("function up(inp){"); j=s.index("function bgGrad")
-s=s[:i]+"""function addPhoto(src,png){
-  const im=new Image();
-  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-    const x=c.getContext('2d');if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(src);
-    fabric.Image.fromURL(c.toDataURL(png?'image/png':'image/jpeg',.9),img=>{const s=Math.min(W*.8/img.width,H*.8/img.height);img.set({scaleX:s,scaleY:s,left:W/2,top:H/2,originX:'center',originY:'center'});put(img)})};
-  im.onerror=()=>toast('Photo khul nahi payi');im.src=src;
+<b style="color:#93a2b0;font-size:12px">EDIT</b>
+<div>Brightness <input type="range" id="bright" min="50" max="150" value="100" oninput="draw()"></div>
+<div>Contrast <input type="range" id="contrast" min="50" max="150" value="100" oninput="draw()"></div>
+<div>Saturation <input type="range" id="sat" min="0" max="200" value="100" oninput="draw()"></div>
+
+<div class="row">
+<input id="txt" placeholder="Text likho jaise naam" style="flex:1;padding:9px;border-radius:8px;border:1px solid #2d3944;background:#10161b;color:#fff">
+<button onclick="draw()">Text Lagao</button>
+</div>
+
+<div class="row">
+<label><input type="checkbox" id="wm" checked> sovienter.com watermark</label>
+</div>
+
+<div class="row">
+<button class="p" onclick="saveImg('png')">⬇ PNG Save</button>
+<button onclick="saveImg('jpg')">⬇ JPG Save</button>
+</div>
+<p style="color:#93a2b0;font-size:13px;margin:0">Photo upload karte hi edit shuru karo. Crop dabane se photo kat jayegi. Background color se peeche ka color badlega.</p>
+</div>
+</div>
+<footer>sovienter.com | Sovienter Studio</footer>
+<div id="msg"></div>
+
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let img=null,rot=0,cropMode='free',bgMode='none',bgVal='#ffffff';
+function toast(t){const m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500)}
+document.getElementById('file').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{img=new Image();img.onload=()=>{rot=0;draw()};img.src=r.result};r.readAsDataURL(f);
+});
+function getSize(){
+ if(!img)return[800,800];
+ let w=img.width,h=img.height;
+ if(rot%180!==0)[w,h]=[h,w];
+ if(cropMode==='square')return[w,Math.min(w,h*1.4)];
+ if(cropMode==='story')return[Math.min(w,600),Math.min(h,1067)];
+ if(cropMode==='wide')return[Math.min(w,1280),Math.min(h,720)];
+ return[w,h];
 }
-function up(inp){const f=inp.files[0];if(!f)return;addPhoto(URL.createObjectURL(f),f.type==='image/png');inp.value=''}
-"""+s[j:]
-
-# ---- filters: throttled + safe ----
-rep("o.filters=f;o.applyFilters();","o.filters=f;try{o.applyFilters()}catch(e){console.error(e);toast('Filter lagane mein dikkat aayi')}")
-rep("const setFx=(k,v)=>upd(o=>{o.fx=o.fx||{};o.fx[k]=+v;applyFx(o)});",
-"let fxr=0;const setFx=(k,v)=>{const o=cv.getActiveObject();if(!o)return;o.fx=o.fx||{};o.fx[k]=+v;cancelAnimationFrame(fxr);fxr=requestAnimationFrame(()=>{applyFx(o);o.dirty=true;cv.requestRenderAll();snapSoon()})};")
-
-# ---- rotate button ----
-rep("else if(a==='flip')o.set('flipX',!o.flipX);","else if(a==='flip')o.set('flipX',!o.flipX);else if(a==='rot'){o.rotate(((o.angle||0)+90)%360);o.setCoords()}")
-rep(r"""<button onclick="layer(\'flip\')">⇋ Flip</button>""",r"""<button onclick="layer(\'flip\')">⇋ Flip</button><button onclick="layer(\'rot\')">⟳ 90°</button>""")
-
-# ---- Edit tab: layer list when nothing selected ----
-rep("const toggle=(k,a,b)=>","""const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const lbl=o=>o.type==='image'?'🖼 Photo':/text/.test(o.type)?'✏ '+(o.text||'').replace(/\\s+/g,' ').slice(0,12):o.type==='rect'?'▭ Box':o.type==='circle'?'● Circle':'◼ Shape';
-const selIdx=i=>{const o=cv.getObjects()[i];if(o){cv.setActiveObject(o);cv.requestRenderAll()}};
-const toggle=(k,a,b)=>""")
-rep("""if(!o)return '<p class="hint">Text, shape ya photo par tap karke select karo, phir yahan edit karo.</p>';""",
-"""if(!o){const ob=cv.getObjects();return '<p class="hint">Neeche se chuno ya canvas par tap karo, phir yahan edit karo.</p>'+(ob.length?'<b class="h">Layers</b><div class="grid">'+ob.map((x,i)=>'<button onclick="selIdx('+i+')">'+esc(lbl(x))+'</button>').join('')+'</div>':'')}""")
-
-# ---- scan arriving from Scanner gets selected ----
-rep("cv.add(img);cv.sendToBack();cv.requestRenderAll();toast('Scan Studio mein aa gaya')","cv.add(img);cv.setActiveObject(img);cv.requestRenderAll();toast('Scan Studio mein aa gaya')")
-
-# ---- export: correct format + side watermark ----
-i=s.index("function ex(fmt){"); j=s.index("function fresh()")
-s=s[:i]+"""function drawWM(c){
-  const x=c.getContext('2d'),fs=Math.max(13,Math.round(c.width*.02)),pad=Math.round(fs*.7),t='sovienter.com';
-  x.save();x.font='700 '+fs+'px system-ui,-apple-system,sans-serif';x.textAlign='center';x.textBaseline='middle';
-  const tw=x.measureText(t).width,bw=tw+pad*2,bh=fs+pad*.9,bx=c.width-bw-pad,by=c.height-bh-pad*.7;
-  x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.shadowOffsetY=2;
-  x.fillStyle='rgba(16,24,40,.78)';x.beginPath();
-  if(x.roundRect)x.roundRect(bx,by,bw,bh,bh/2);else x.rect(bx,by,bw,bh);
-  x.fill();x.shadowColor='transparent';x.fillStyle='#fff';x.fillText(t,bx+bw/2,by+bh/2+1);x.restore();
+function draw(){
+ if(!img){ctx.fillStyle='#222';ctx.fillRect(0,0,800,800);ctx.fillStyle='#fff';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('Photo upload karo',400,400);return}
+ let[W,H]=getSize();
+ // story/square ke liye canvas size fix
+ if(cropMode==='square'){W=800;H=800}
+ if(cropMode==='story'){W=600;H=1067}
+ if(cropMode==='wide'){W=1280;H=720}
+ cv.width=W;cv.height=H;
+ // background
+ if(bgMode==='color'||bgMode==='white'||bgMode==='black'){
+   ctx.fillStyle=bgMode==='white'?'#fff':bgMode==='black'?'#000':bgVal;ctx.fillRect(0,0,W,H);
+ }else if(bgMode==='blur'){
+   ctx.filter='blur(20px) brightness(0.7)';ctx.drawImage(img,0,0,W,H);ctx.filter='none';
+ }else{ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H)}
+ // photo cover fit
+ ctx.save();ctx.translate(W/2,H/2);ctx.rotate(rot*Math.PI/180);
+ const b=document.getElementById('bright').value,c=document.getElementById('contrast').value,s=document.getElementById('sat').value;
+ ctx.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+ let iw=img.width,ih=img.height;
+ let scale=Math.max(W/iw,H/ih);
+ if(cropMode==='free')scale=Math.min(W/iw,H/ih);
+ ctx.drawImage(img,-iw*scale/2,-ih*scale/2,iw*scale,ih*scale);
+ ctx.restore();ctx.filter='none';
+ // text
+ const t=document.getElementById('txt').value.trim();
+ if(t){ctx.font=`bold ${Math.round(W*0.06)}px sans-serif`;ctx.textAlign='center';ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillText(t,W/2,H*0.88+2);ctx.fillStyle='#fff';ctx.fillText(t,W/2,H*0.88)}
 }
-function ex(fmt){
-  try{
-    cv.discardActiveObject();cv.renderAll();
-    const el=cv.toCanvasElement(1/Z);if(wmOn)drawWM(el);
-    if(fmt==='pdf'){
-      if(!window.jspdf){toast('PDF library load nahi hui. Internet check karo.');return}
-      const d=new jspdf.jsPDF({orientation:W>H?'l':'p',unit:'px',format:[W,H]});d.addImage(el.toDataURL('image/jpeg',.92),'JPEG',0,0,W,H);d.save('sovienter-design.pdf');toast('PDF ban gayi');return;
-    }
-    const png=fmt==='png';
-    el.toBlob(b=>{if(!b){toast('Save nahi hua. Design chhota karke try karo.',4000);return}
-      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sovienter-design.'+(png?'png':'jpg');document.body.appendChild(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Save ho gaya')},png?'image/png':'image/jpeg',.92);
-  }catch(e){console.error(e);toast('Save nahi hua: '+(e.message||'error'),4500)}
+function rotateImg(){rot=(rot+90)%360;draw()}
+function resetImg(){rot=0;cropMode='free';bgMode='none';document.getElementById('bright').value=100;document.getElementById('contrast').value=100;document.getElementById('sat').value=100;document.getElementById('txt').value='';draw()}
+function setCrop(m){cropMode=m;draw();toast('Crop lag gaya')}
+function setBg(m){bgMode=m;if(m==='color')bgVal=document.getElementById('bgColor').value;draw()}
+document.getElementById('bgColor').addEventListener('input',e=>{bgVal=e.target.value;if(bgMode==='color')draw()});
+function saveImg(fmt){
+ if(!img){toast('Pehle photo upload karo');return}
+ const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;
+ const x=out.getContext('2d');x.drawImage(cv,0,0);
+ if(document.getElementById('wm').checked){
+   const fs=Math.max(14,Math.round(out.width*0.022)),pad=Math.round(fs*0.7),t='sovienter.com';
+   x.font=`700 ${fs}px sans-serif`;const tw=x.measureText(t).width,bw=tw+pad*2,bh=fs+pad;
+   x.fillStyle='rgba(16,24,40,0.8)';x.beginPath();x.roundRect(out.width-bw-pad,out.height-bh-pad*0.7,bw,bh,bh/2);x.fill();
+   x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,out.width-bw/2-pad,out.height-bh/2-pad*0.7);
+ }
+ out.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sovienter-photo.'+fmt;a.click();toast('Save ho gaya')},fmt==='png'?'image/png':'image/jpeg',0.92);
 }
-"""+s[j:]
-rep("sovienter.com watermark lagao</label>","sovienter.com watermark (neeche side mein)</label>")
-open('studio.html','w',encoding='utf-8').write(s)
-open('/tmp/st.js','w').write(re.findall(r'<script>\n?(.*?)</script>',s,re.S)[-1])
-PYEOF
-node --check /tmp/st.js && echo studio syntax ok
-grep -c "pagead2" studio.html; grep -c "drawWM" index.html converter.html studio.html
+draw();
+</script>
+</body>
+</html>
