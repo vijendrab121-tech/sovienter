@@ -1,12 +1,26 @@
 {
-  "name": "Sovienter Scanner",
+  "name": "Sovienter - Free Online Scanner",
   "short_name": "Sovienter",
+  "id": "/",
+  "description": "Free online document scanner. Scan documents, ID cards and photos to PDF or JPG, merge PDFs and convert images. No sign-up, files stay on your device.",
+  "lang": "en",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0f172a",
+  "theme_color": "#ff5a1f",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
