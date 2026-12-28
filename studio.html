@@ -3,145 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Online Photo Editor - Crop Photo, Poster Maker | Sovienter Studio</title>
+<title>Sovienter Studio - Photo & Video Editor</title>
 <meta name="theme-color" content="#2447f5">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8868176878203275" crossorigin="anonymous"></script>
 <link href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css" rel="stylesheet">
 <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141a20;color:#eaf0f5;font-family:system-ui,sans-serif}
-header{background:#1d262e;padding:10px;display:flex;justify-content:space-between}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#141a20;color:#eaf0f5;font-family:system-ui,sans-serif}
+header{background:#1d262e;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
 header b span{color:#6f8bff}
-button,label.btn{background:#26323c;color:#fff;border:1px solid #2d3944;border-radius:8px;padding:9px 12px;cursor:pointer}
-.p{background:#2447f5}
-#wrap{max-width:900px;margin:auto;padding:12px}
-#box{background:#000;border-radius:10px;overflow:hidden;min-height:280px}
-#box img{max-width:100%;display:block}
-.panel{background:#1d262e;border-radius:10px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:8px}
+.tab-btn{background:#26323c;border:1px solid #2d3944;color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+.tab-btn.active{background:#2447f5;border-color:#2447f5}
+button,label.btn{background:#26323c;color:#fff;border:1px solid #2d3944;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
+button:hover,label.btn:hover{background:#2f3d4a}
+.p{background:#2447f5 !important;border-color:#2447f5}
+#wrap{max-width:950px;margin:auto;padding:16px}
+.section{display:none}
+.section.active{display:block}
+#previewBox,#videoBox{background:#000;border-radius:12px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center;position:relative}
+#previewCanvas,#img{max-width:100%;max-height:65vh;display:block}
+#videoPlayer{max-width:100%;max-height:65vh;display:block}
+.panel{background:#1d262e;border-radius:12px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input[type=range]{width:100%}
-input[type=color]{width:48px;height:36px;background:none;border:1px solid #2d3944;border-radius:8px}
-#msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:9px 16px;border-radius:8px;display:none;z-index:99}
+input[type=range]{width:100%;accent-color:#2447f5}
+input[type=color]{width:46px;height:36px;background:none;border:1px solid #2d3944;border-radius:8px;cursor:pointer}
+input[type=text],input[type=number]{padding:10px;border-radius:8px;border:1px solid #2d3944;background:#10161b;color:#fff}
+label{font-size:13px;color:#93a2b0}
+.section-title{color:#93a2b0;font-size:12px;font-weight:600;letter-spacing:0.4px}
+#msg{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:8px;display:none;z-index:99;font-weight:500;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+.time-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.time-box input{width:90px}
 </style>
 </head>
 <body>
-<header><b><span>Sovienter</span> Studio</b><a href="index.html" style="color:#93a2b0">Scanner</a></header>
+<header>
+  <b><span>Sovienter</span> Studio</b>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('photo')">Photo</button>
+    <button class="tab-btn" onclick="switchTab('video')">Video</button>
+  </div>
+</header>
+
 <div id="wrap">
-<div id="box"><img id="img" style="display:none"></div>
 
-<div class="panel">
-<div class="row">
-<label class="btn">🖼 Photo Upload<input type="file" accept="image/*" hidden id="file"></label>
-<button onclick="cropper&&cropper.rotate(90)">⟳ Rotate</button>
-<button onclick="resetAll()">Reset</button>
-</div>
+  <!-- ================= PHOTO SECTION ================= -->
+  <div id="photoSection" class="section active">
+    <div id="previewBox">
+      <img id="img" style="display:none">
+      <canvas id="previewCanvas" style="display:none"></canvas>
+    </div>
 
-<b style="color:#93a2b0;font-size:12px">CROP - box kheecho</b>
-<div class="row">
-<button onclick="setRatio(1)">Square 1:1</button>
-<button onclick="setRatio(9/16)">Story 9:16</button>
-<button onclick="setRatio(16/9)">Wide 16:9</button>
-<button onclick="setRatio(0)">Free Crop</button>
-<button class="p" onclick="applyCrop()">✓ Crop Lagao</button>
-</div>
+    <div class="panel">
+      <div class="row">
+        <label class="btn">🖼 Photo Upload
+          <input type="file" accept="image/*" hidden id="photoFile">
+        </label>
+        <button onclick="rotateImage()">⟳ Rotate</button>
+        <button onclick="resetPhoto()">Reset</button>
+      </div>
 
-<b style="color:#93a2b0;font-size:12px">FILTER / EDIT</b>
-<div>Brightness <input type="range" id="b" min="50" max="150" value="100" oninput="drawFinal()"></div>
-<div>Contrast <input type="range" id="c" min="50" max="150" value="100" oninput="drawFinal()"></div>
-<div>Saturation <input type="range" id="s" min="0" max="200" value="100" oninput="drawFinal()"></div>
-<div class="row">
-<button onclick="preset('vivid')">Vivid</button><button onclick="preset('bw')">B&W</button><button onclick="preset('vintage')">Vintage</button><button onclick="preset('none')">Reset Filter</button>
-</div>
+      <div class="section-title">CROP</div>
+      <div class="row">
+        <button onclick="setRatio(1)">1:1</button>
+        <button onclick="setRatio(9/16)">9:16</button>
+        <button onclick="setRatio(16/9)">16:9</button>
+        <button onclick="setRatio(4/5)">4:5</button>
+        <button onclick="setRatio(0)">Free</button>
+        <button class="p" onclick="applyCrop()">✓ Crop Lagao</button>
+      </div>
 
-<b style="color:#93a2b0;font-size:12px">BACKGROUND</b>
-<div class="row">
-<input type="color" id="bg" value="#2447f5">
-<button onclick="bgMode='color';drawFinal()">Color Lagao</button>
-<button onclick="bgMode='white';drawFinal()">White</button>
-<button onclick="bgMode='black';drawFinal()">Black</button>
-<button onclick="bgMode='none';drawFinal()">Hatao</button>
-</div>
+      <div class="section-title">FILTERS</div>
+      <div>
+        <label>Brightness</label>
+        <input type="range" id="b" min="50" max="150" value="100" oninput="updatePhotoPreview()">
+      </div>
+      <div>
+        <label>Contrast</label>
+        <input type="range" id="c" min="50" max="150" value="100" oninput="updatePhotoPreview()">
+      </div>
+      <div>
+        <label>Saturation</label>
+        <input type="range" id="s" min="0" max="200" value="100" oninput="updatePhotoPreview()">
+      </div>
+      <div class="row">
+        <button onclick="photoPreset('vivid')">Vivid</button>
+        <button onclick="photoPreset('bw')">B&W</button>
+        <button onclick="photoPreset('vintage')">Vintage</button>
+        <button onclick="photoPreset('cool')">Cool</button>
+        <button onclick="photoPreset('none')">Reset</button>
+      </div>
 
-<b style="color:#93a2b0;font-size:12px">TEXT</b>
-<div class="row">
-<input id="txt" placeholder="Text likho" style="flex:1;padding:9px;border-radius:8px;border:1px solid #2d3944;background:#10161b;color:#fff" oninput="drawFinal()">
-<input type="color" id="tcol" value="#ffffff" oninput="drawFinal()">
-</div>
+      <div class="section-title">BACKGROUND</div>
+      <div class="row">
+        <input type="color" id="bg" value="#2447f5" oninput="updatePhotoPreview()">
+        <button onclick="bgMode='color';updatePhotoPreview()">Color</button>
+        <button onclick="bgMode='white';updatePhotoPreview()">White</button>
+        <button onclick="bgMode='black';updatePhotoPreview()">Black</button>
+        <button onclick="bgMode='none';updatePhotoPreview()">Hatao</button>
+      </div>
 
-<div class="row"><label><input type="checkbox" id="wm" checked> sovienter.com watermark</label></div>
-<div class="row"><button class="p" onclick="save('png')">⬇ PNG Save</button><button onclick="save('jpg')">⬇ JPG Save</button></div>
-<p style="color:#93a2b0;font-size:13px;margin:0">Photo upload karo, box kheech ke Crop Lagao dabao. Phir filter, background, text lagao aur Save karo.</p>
-</div>
-</div>
-<div id="msg"></div>
+      <div class="section-title">TEXT</div>
+      <div class="row">
+        <input type="text" id="txt" placeholder="Text likho..." style="flex:1" oninput="updatePhotoPreview()">
+        <input type="color" id="tcol" value="#ffffff" oninput="updatePhotoPreview()">
+      </div>
 
-<script>
-let cropper=null,baseCanvas=null,bgMode='none';
-const imgEl=document.getElementById('img');
-function toast(t){const m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500)}
-document.getElementById('file').addEventListener('change',e=>{
- const f=e.target.files[0];if(!f)return;
- const r=new FileReader();r.onload=()=>{imgEl.style.display='block';imgEl.src=r.result;
-  imgEl.onload=()=>{if(cropper)cropper.destroy();cropper=new Cropper(imgEl,{aspectRatio:0,viewMode:1,autoCropArea:0.9});drawFinal()}};
- r.readAsDataURL(f);
-});
-function setRatio(r){if(cropper)cropper.setAspectRatio(r)}
-function applyCrop(){
- if(!cropper)return;
- const c=cropper.getCroppedCanvas({imageSmoothingQuality:'high'});
- baseCanvas=c;
- // cropper ko band karke final dikhao
- const url=c.toDataURL();imgEl.src=url;cropper.destroy();cropper=null;
- drawFinal();toast('Crop lag gaya, ab edit karo');
-}
-function preset(n){
- const b=document.getElementById('b'),c=document.getElementById('c'),s=document.getElementById('s');
- if(n==='vivid'){b.value=105;c.value=120;s.value=160}
- if(n==='bw'){b.value=100;c.value=110;s.value=0}
- if(n==='vintage'){b.value=110;c.value=90;s.value=70}
- if(n==='none'){b.value=100;c.value=100;s.value=100}
- drawFinal();
-}
-function getBase(){
- if(baseCanvas)return baseCanvas;
- if(cropper)return cropper.getCroppedCanvas();
- return null;
-}
-function drawFinal(){
- // preview ke liye kuch nahi, final canvas save pe banta hai
- // lekin background/text preview save canvas pe dikhega
- if(!baseCanvas && !cropper) return;
-}
-function resetAll(){location.reload()}
-function save(fmt){
- let src=getBase();
- if(!src){toast('Pehle photo upload karo');return}
- const out=document.createElement('canvas');out.width=src.width;out.height=src.height;
- const x=out.getContext('2d');
- if(bgMode!=='none'){
-   x.fillStyle=bgMode==='white'?'#fff':bgMode==='black'?'#000':document.getElementById('bg').value;
-   x.fillRect(0,0,out.width,out.height);
-   // photo ko thoda chhota karke lagao taaki background dikhe
-   const pad=Math.round(out.width*0.05);
-   x.filter=`brightness(${document.getElementById('b').value}%) contrast(${document.getElementById('c').value}%) saturate(${document.getElementById('s').value}%)`;
-   x.drawImage(src,pad,pad,out.width-pad*2,out.height-pad*2);
- }else{
-   x.filter=`brightness(${document.getElementById('b').value}%) contrast(${document.getElementById('c').value}%) saturate(${document.getElementById('s').value}%)`;
-   x.drawImage(src,0,0);
- }
- x.filter='none';
- const t=document.getElementById('txt').value.trim();
- if(t){x.font=`bold ${Math.round(out.width*0.06)}px sans-serif`;x.textAlign='center';x.fillStyle='rgba(0,0,0,0.5)';x.fillText(t,out.width/2,out.height*0.9+2);x.fillStyle=document.getElementById('tcol').value;x.fillText(t,out.width/2,out.height*0.9)}
- if(document.getElementById('wm').checked){
-   const fs=Math.max(14,Math.round(out.width*0.022)),pad=Math.round(fs*0.7),tt='sovienter.com';
-   x.font=`700 ${fs}px sans-serif`;const tw=x.measureText(tt).width,bw=tw+pad*2,bh=fs+pad;
-   x.fillStyle='rgba(16,24,40,0.8)';x.beginPath();x.roundRect(out.width-bw-pad,out.height-bh-pad*0.7,bw,bh,bh/2);x.fill();
-   x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(tt,out.width-bw/2-pad,out.height-bh/2-pad*0.7);
- }
- out.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sovienter-photo.'+fmt;a.click();toast('Save ho gaya')},fmt==='png'?'image/png':'image/jpeg',0.92);
-}
-// Scanner se aayi photo
-try{const d=sessionStorage.getItem('sov_img');if(d){sessionStorage.removeItem('sov_img');imgEl.style.display='block';imgEl.src=d;imgEl.onload=()=>{cropper=new Cropper(imgEl,{aspectRatio:0,viewMode:1})}}}catch(e){}
-</script>
-</body>
-</html>
+      <div class="row">
+        <label><input type="checkbox" id="wm" checked onchange="updatePhotoPreview()"> sovienter.com watermark</label>
+      </div>
+
+      <div class="row">
+        <button class="p" onclick="savePhoto('png')">⬇ PNG Save</button>
+        <button onclick="savePhoto('jpg')">⬇ JPG Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VIDEO SECTION ================= -->
+  <div id="videoSection" class="section">
+    <div id="videoBox">
+      <video id="videoPlayer" controls style="display:none"></video>
+      <div id="videoPlaceholder" style="color:#93a2b0;padding:40px;text-align:center">
+        Video upload karo
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <label class="btn">🎬 Video Upload
+          <input type="file" accept="video/*" hidden id="videoFile">
+        </label>
+        <button onclick="resetVideo()">Reset</button>
+      </div>
+
+      <div class="section-title">TRIM</div>
+      <div class="time-box">
+        <div>
+          <label>Start (sec)</label><br>
+          <input type="number" id="startTime" value="0" min="0" step="0.1" onchange="applyTrim()">
+        </div>
+        <div>
+          <label>End (sec)</label><br>
+          <input type="number" id="endTime" value="10" min="0.1" step="0.1" onchange="applyTrim()">
+        </div>
+        <button onclick="setCurrentAsStart()">Current → Start</button>
+        <button onclick="setCurrentAsEnd()">Current →
