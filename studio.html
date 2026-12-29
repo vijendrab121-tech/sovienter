@@ -3,149 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sovienter Studio - Photo & Video Editor</title>
+<title>Sovienter Studio - Photo Editor</title>
 <meta name="theme-color" content="#2447f5">
 <link href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css" rel="stylesheet">
 <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#141a20;color:#eaf0f5;font-family:system-ui,sans-serif}
-header{background:#1d262e;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+header{background:#1d262e;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
 header b span{color:#6f8bff}
-.tabs{display:flex;gap:8px}
-.tab-btn{background:#26323c;border:1px solid #2d3944;color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px}
-.tab-btn.active{background:#2447f5;border-color:#2447f5}
 button,label.btn{background:#26323c;color:#fff;border:1px solid #2d3944;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
 button:hover,label.btn:hover{background:#2f3d4a}
 .p{background:#2447f5 !important;border-color:#2447f5}
-#wrap{max-width:950px;margin:auto;padding:16px}
-.section{display:none}
-.section.active{display:block}
-#previewBox,#videoBox{background:#000;border-radius:12px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center;position:relative}
-#previewCanvas,#img{max-width:100%;max-height:65vh;display:block}
-#videoPlayer{max-width:100%;max-height:65vh;display:block}
-.panel{background:#1d262e;border-radius:12px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:14px}
+#wrap{max-width:900px;margin:auto;padding:14px}
+#box{background:#000;border-radius:12px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+#img{max-width:100%;display:none}
+#previewCanvas{max-width:100%;max-height:70vh;display:none}
+.panel{background:#1d262e;border-radius:12px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:13px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input[type=range]{width:100%;accent-color:#2447f5}
-input[type=color]{width:46px;height:36px;background:none;border:1px solid #2d3944;border-radius:8px;cursor:pointer}
-input[type=text],input[type=number]{padding:10px;border-radius:8px;border:1px solid #2d3944;background:#10161b;color:#fff}
+input[type=color]{width:46px;height:36px;background:none;border:1px solid #2d3944;border-radius:8px}
+input[type=text]{flex:1;padding:10px;border-radius:8px;border:1px solid #2d3944;background:#10161b;color:#fff}
 label{font-size:13px;color:#93a2b0}
-.section-title{color:#93a2b0;font-size:12px;font-weight:600;letter-spacing:0.4px}
-#msg{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:8px;display:none;z-index:99;font-weight:500;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
-.time-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.time-box input{width:90px}
+.section-title{color:#93a2b0;font-size:12px;font-weight:600}
+#msg{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:8px;display:none;z-index:99;font-weight:500;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
 </style>
 </head>
 <body>
+
 <header>
   <b><span>Sovienter</span> Studio</b>
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('photo')">Photo</button>
-    <button class="tab-btn" onclick="switchTab('video')">Video</button>
-  </div>
+  <a href="index.html" style="color:#93a2b0;text-decoration:none">Scanner</a>
 </header>
 
 <div id="wrap">
-
-  <!-- ================= PHOTO SECTION ================= -->
-  <div id="photoSection" class="section active">
-    <div id="previewBox">
-      <img id="img" style="display:none">
-      <canvas id="previewCanvas" style="display:none"></canvas>
-    </div>
-
-    <div class="panel">
-      <div class="row">
-        <label class="btn">🖼 Photo Upload
-          <input type="file" accept="image/*" hidden id="photoFile">
-        </label>
-        <button onclick="rotateImage()">⟳ Rotate</button>
-        <button onclick="resetPhoto()">Reset</button>
-      </div>
-
-      <div class="section-title">CROP</div>
-      <div class="row">
-        <button onclick="setRatio(1)">1:1</button>
-        <button onclick="setRatio(9/16)">9:16</button>
-        <button onclick="setRatio(16/9)">16:9</button>
-        <button onclick="setRatio(4/5)">4:5</button>
-        <button onclick="setRatio(0)">Free</button>
-        <button class="p" onclick="applyCrop()">✓ Crop Lagao</button>
-      </div>
-
-      <div class="section-title">FILTERS</div>
-      <div>
-        <label>Brightness</label>
-        <input type="range" id="b" min="50" max="150" value="100" oninput="updatePhotoPreview()">
-      </div>
-      <div>
-        <label>Contrast</label>
-        <input type="range" id="c" min="50" max="150" value="100" oninput="updatePhotoPreview()">
-      </div>
-      <div>
-        <label>Saturation</label>
-        <input type="range" id="s" min="0" max="200" value="100" oninput="updatePhotoPreview()">
-      </div>
-      <div class="row">
-        <button onclick="photoPreset('vivid')">Vivid</button>
-        <button onclick="photoPreset('bw')">B&W</button>
-        <button onclick="photoPreset('vintage')">Vintage</button>
-        <button onclick="photoPreset('cool')">Cool</button>
-        <button onclick="photoPreset('none')">Reset</button>
-      </div>
-
-      <div class="section-title">BACKGROUND</div>
-      <div class="row">
-        <input type="color" id="bg" value="#2447f5" oninput="updatePhotoPreview()">
-        <button onclick="bgMode='color';updatePhotoPreview()">Color</button>
-        <button onclick="bgMode='white';updatePhotoPreview()">White</button>
-        <button onclick="bgMode='black';updatePhotoPreview()">Black</button>
-        <button onclick="bgMode='none';updatePhotoPreview()">Hatao</button>
-      </div>
-
-      <div class="section-title">TEXT</div>
-      <div class="row">
-        <input type="text" id="txt" placeholder="Text likho..." style="flex:1" oninput="updatePhotoPreview()">
-        <input type="color" id="tcol" value="#ffffff" oninput="updatePhotoPreview()">
-      </div>
-
-      <div class="row">
-        <label><input type="checkbox" id="wm" checked onchange="updatePhotoPreview()"> sovienter.com watermark</label>
-      </div>
-
-      <div class="row">
-        <button class="p" onclick="savePhoto('png')">⬇ PNG Save</button>
-        <button onclick="savePhoto('jpg')">⬇ JPG Save</button>
-      </div>
-    </div>
+  <div id="box">
+    <img id="img">
+    <canvas id="previewCanvas"></canvas>
   </div>
 
-  <!-- ================= VIDEO SECTION ================= -->
-  <div id="videoSection" class="section">
-    <div id="videoBox">
-      <video id="videoPlayer" controls style="display:none"></video>
-      <div id="videoPlaceholder" style="color:#93a2b0;padding:40px;text-align:center">
-        Video upload karo
-      </div>
+  <div class="panel">
+    <div class="row">
+      <label class="btn">🖼 Photo Upload
+        <input type="file" accept="image/*" hidden id="file">
+      </label>
+      <button onclick="rotateImage()">⟳ Rotate</button>
+      <button onclick="location.reload()">Reset</button>
     </div>
 
-    <div class="panel">
-      <div class="row">
-        <label class="btn">🎬 Video Upload
-          <input type="file" accept="video/*" hidden id="videoFile">
-        </label>
-        <button onclick="resetVideo()">Reset</button>
-      </div>
+    <div class="section-title">CROP</div>
+    <div class="row">
+      <button onclick="setRatio(1)">Square 1:1</button>
+      <button onclick="setRatio(9/16)">Story 9:16</button>
+      <button onclick="setRatio(16/9)">Wide 16:9</button>
+      <button onclick="setRatio(0)">Free Crop</button>
+      <button class="p" onclick="applyCrop()">✓ Crop Lagao</button>
+    </div>
 
-      <div class="section-title">TRIM</div>
-      <div class="time-box">
-        <div>
-          <label>Start (sec)</label><br>
-          <input type="number" id="startTime" value="0" min="0" step="0.1" onchange="applyTrim()">
-        </div>
-        <div>
-          <label>End (sec)</label><br>
-          <input type="number" id="endTime" value="10" min="0.1" step="0.1" onchange="applyTrim()">
-        </div>
-        <button onclick="setCurrentAsStart()">Current → Start</button>
-        <button onclick="setCurrentAsEnd()">Current →
+    <div class="section-title">FILTER / EDIT</div>
+    <div>
+      <label>Brightness</label>
+      <input type="range" id="b" min="50" max="150" value="100" oninput="updatePreview()">
+    </div>
+    <div>
+      <label>Contrast</label>
+      <input type="range" id="c" min="50" max="150" value="100" oninput="updatePreview()">
+    </div>
+    <div>
+      <label>Saturation</label>
+      <input type="range" id="s" min="0" max="200" value="100" oninput="updatePreview()">
+    </div>
+    <div class="row">
+      <button onclick="preset('vivid')">Vivid</button>
+      <button onclick="preset('bw')">B&W</button>
+      <button onclick="preset('vintage')">Vintage</button>
+      <button onclick="preset('none')">Reset Filter</button>
+    </div>
+
+    <div class="section-title">BACKGROUND</div>
+    <div class="row">
+      <input type="color" id="bg" value="#2447f5" oninput="updatePreview()">
+      <button onclick="bgMode='color';updatePreview()">Color Lagao</button>
+      <button onclick="bgMode='white';updatePreview()">White</button>
+      <button onclick="bgMode='black';updatePreview()">Black</button>
+      <button onclick="bgMode='none';updatePreview()">Hatao</button>
+    </div>
+
+    <div class="section-title">TEXT</div>
+    <div class="row">
+      <input type="text" id="txt" placeholder="Text likho..." oninput="updatePreview()">
+      <input type="color" id="tcol" value="#ffffff" oninput="updatePreview()">
+    </div>
+
+    <div class="row">
+      <label><input type="checkbox" id="wm" checked onchange="updatePreview()"> sovienter.com watermark</label>
+    </div>
+
+    <div class="row">
+      <button class="p" onclick="saveImage('png')">⬇ PNG 
