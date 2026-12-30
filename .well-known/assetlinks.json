@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.sovienter.twa",
+    "sha256_cert_fingerprints": ["74:B7:91:E0:27:46:AE:8C:11:F1:9E:CF:0A:A8:D3:A3:B0:B3:65:74:C0:86:B9:9C:57:4F:FA:94:2C:2C:3E:FF"]
+  }
+}]
