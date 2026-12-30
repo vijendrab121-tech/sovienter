@@ -4,113 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Online Photo Editor - Crop Photo, Poster Maker | Sovienter Studio</title>
-<meta name="theme-color" content="#2447f5">
+<meta name="description" content="Free online photo editor. Photo crop karo, filter lagao, text likho aur poster banao. No signup, photo phone me hi process hoti hai.">
+<meta name="theme-color" content="#0b1118">
 <link href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css" rel="stylesheet">
 <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#141a20;color:#eaf0f5;font-family:system-ui,sans-serif}
-header{background:#1d262e;padding:10px;display:flex;justify-content:space-between}
-header b span{color:#6f8bff}
-button,label.btn{background:#26323c;color:#fff;border:1px solid #2d3944;border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14px}
-.p{background:#2447f5}
-#wrap{max-width:900px;margin:auto;padding:12px}
-#box{background:#000;border-radius:10px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+body{margin:0;background:#0b1118;color:#eef3f7;font-family:system-ui,-apple-system,sans-serif}
+a{text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:#0b1118;border-bottom:1px solid #1d2833;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;background:#ff6a2a;color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+.brand{color:#fff;font-weight:800;font-size:19px;white-space:nowrap}
+nav{margin-left:auto;display:flex;gap:22px}
+nav a{color:#9fb0bd;font-size:16px}
+nav a.on{color:#fff;font-weight:700}
+#wrap{max-width:900px;margin:auto;padding:16px 14px 30px}
+.hero{text-align:center;padding:26px 6px 20px}
+.hero h1{font-size:40px;line-height:1.15;margin:0 0 14px;letter-spacing:-.5px}
+.hero h1 span{color:#ff6a2a}
+.hero p{color:#9fb0bd;font-size:17px;line-height:1.55;margin:0 auto 22px;max-width:620px}
+.heroBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pills{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pills span{border:1px solid #2a3744;background:#101922;color:#aebfcc;border-radius:999px;padding:8px 15px;font-size:14px}
+button,label.btn{background:#151f29;color:#eef3f7;border:1px solid #2a3744;border-radius:14px;padding:14px 18px;cursor:pointer;font-size:16px;font-family:inherit;text-align:center}
+button:active,label.btn:active{transform:scale(.98)}
+.p{background:#ff6a2a!important;border-color:#ff6a2a!important;color:#fff!important;font-weight:700}
+.big{flex:1;min-width:150px;max-width:230px;padding:17px 18px;font-size:17px}
+#box{background:#0f1720;border:2px dashed #2a3744;border-radius:20px;overflow:hidden;min-height:340px;display:flex;align-items:center;justify-content:center;margin-top:8px}
 #box img,#previewCanvas{max-width:100%;display:block}
-.panel{background:#1d262e;border-radius:10px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:12px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input[type=range]{width:100%}
-input[type=color]{width:48px;height:36px;background:none;border:1px solid #2d3944;border-radius:8px}
-#msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:9px 16px;border-radius:8px;display:none;z-index:99}
+#empty{text-align:center;padding:50px 20px}
+#empty .ic{font-size:58px}
+#empty b{display:block;font-size:22px;margin:16px 0 8px}
+#empty p{color:#9fb0bd;line-height:1.55;margin:0}
+.panel{background:#101922;border:1px solid #22303e;border-radius:20px;padding:18px;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.lbl{color:#8fa2b2;font-size:13px;font-weight:700;letter-spacing:1.2px;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row button,.row label.btn{flex:1;min-width:105px}
+.sl{color:#c3d0db;font-size:16px}
+.sl output{float:right;color:#8fa2b2}
+input[type=range]{width:100%;accent-color:#ff6a2a;height:34px}
+input[type=color]{width:54px;height:48px;background:#151f29;border:1px solid #2a3744;border-radius:12px;padding:4px;flex:none}
+input[type=text]{flex:1;min-width:160px;padding:15px;border-radius:14px;border:1px solid #2a3744;background:#0d151e;color:#fff;font-size:16px}
+input[type=checkbox]{width:22px;height:22px;accent-color:#1f7aff;vertical-align:-5px;margin-right:8px}
+.chk{color:#c3d0db;font-size:16px}
+.green{background:#12c95c!important;border-color:#12c95c!important;color:#fff!important;font-weight:700;width:100%}
+.note{color:#8fa2b2;font-size:14px;line-height:1.55;margin:0}
+footer{border-top:1px solid #1d2833;margin-top:34px;padding:24px 4px;color:#9fb0bd;line-height:1.6}
+footer .site{color:#ff6a2a;font-weight:800;font-size:19px}
+footer .links{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0}
+footer a{color:#9fb0bd}
+#msg{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:10px;display:none;z-index:99;font-weight:600;white-space:nowrap}
+@media(max-width:430px){.brand{font-size:17px}nav{gap:15px}nav a{font-size:15px}.hero h1{font-size:36px}}
 </style>
 </head>
 <body>
 <header>
-  <b><span>Sovienter</span> Studio</b>
-  <a href="index.html" style="color:#93a2b0">Scanner</a>
+  <div class="logo">S</div>
+  <a class="brand" href="index.html">Sovienter Studio</a>
+  <nav>
+    <a href="converter.html">Converter</a>
+    <a class="on" href="studio.html">Studio</a>
+  </nav>
 </header>
 
 <div id="wrap">
+  <div class="hero">
+    <h1>Photo edit karo. <span>Poster banao.</span></h1>
+    <p>Photo crop karo, filter aur text lagao, background badlo aur 10 second mein ready photo pao. Free, bina sign-up.</p>
+    <div class="heroBtns">
+      <label class="btn p big">🖼 Photo upload
+        <input type="file" accept="image/*" hidden id="file">
+      </label>
+      <button class="big" onclick="cropper&&cropper.rotate(90)">⟳ Rotate</button>
+    </div>
+    <div class="pills">
+      <span>Free crop</span><span>Filter</span><span>Text poster</span>
+      <span>Photo phone mein hi process hoti hai</span>
+    </div>
+  </div>
+
   <div id="box">
+    <div id="empty">
+      <div class="ic">🖼️</div>
+      <b>Yahan photo daalo</b>
+      <p>Upar Photo upload dabao, phir box kheench kar crop karo.</p>
+    </div>
     <img id="img" style="display:none">
     <canvas id="previewCanvas" style="display:none"></canvas>
   </div>
 
   <div class="panel">
-    <div class="row">
-      <label class="btn">🖼 Photo Upload
-        <input type="file" accept="image/*" hidden id="file">
-      </label>
-      <button onclick="cropper&&cropper.rotate(90)">⟳ Rotate</button>
-      <button onclick="location.reload()">Reset</button>
-    </div>
-
-    <b style="color:#93a2b0;font-size:12px">CROP - box kheecho</b>
+    <div class="lbl">CROP</div>
     <div class="row">
       <button onclick="setRatio(1)">Square 1:1</button>
       <button onclick="setRatio(9/16)">Story 9:16</button>
       <button onclick="setRatio(16/9)">Wide 16:9</button>
       <button onclick="setRatio(NaN)">Free Crop</button>
-      <button class="p" onclick="applyCrop()">✓ Crop Lagao</button>
+    </div>
+    <div class="row">
+      <button class="p" onclick="applyCrop()">✂ Crop Lagao</button>
+      <button onclick="location.reload()">↺ Reset</button>
     </div>
 
-    <b style="color:#93a2b0;font-size:12px">FILTER / EDIT</b>
-    <div>Brightness <input type="range" id="b" min="50" max="150" value="100" oninput="drawFinal()"></div>
-    <div>Contrast <input type="range" id="c" min="50" max="150" value="100" oninput="drawFinal()"></div>
-    <div>Saturation <input type="range" id="s" min="0" max="200" value="100" oninput="drawFinal()"></div>
+    <div class="lbl">FILTER</div>
     <div class="row">
-      <button onclick="preset('vivid')">Vivid</button>
+      <button onclick="preset('vivid')">Vivid ✨</button>
       <button onclick="preset('bw')">B&amp;W</button>
       <button onclick="preset('vintage')">Vintage</button>
-      <button onclick="preset('none')">Reset Filter</button>
+      <button onclick="preset('none')">Original</button>
     </div>
+    <div class="sl">Brightness <output id="bv">100</output>
+      <input type="range" id="b" min="50" max="150" value="100" oninput="bv.value=this.value;drawFinal()"></div>
+    <div class="sl">Contrast <output id="cv">100</output>
+      <input type="range" id="c" min="50" max="150" value="100" oninput="cv.value=this.value;drawFinal()"></div>
+    <div class="sl">Saturation <output id="sv">100</output>
+      <input type="range" id="s" min="0" max="200" value="100" oninput="sv.value=this.value;drawFinal()"></div>
 
-    <b style="color:#93a2b0;font-size:12px">BACKGROUND</b>
+    <div class="lbl">BACKGROUND</div>
     <div class="row">
-      <input type="color" id="bg" value="#2447f5" oninput="drawFinal()">
+      <input type="color" id="bg" value="#ff6a2a" oninput="drawFinal()">
       <button onclick="bgMode='color';drawFinal()">Color Lagao</button>
       <button onclick="bgMode='white';drawFinal()">White</button>
       <button onclick="bgMode='black';drawFinal()">Black</button>
       <button onclick="bgMode='none';drawFinal()">Hatao</button>
     </div>
 
-    <b style="color:#93a2b0;font-size:12px">TEXT</b>
+    <div class="lbl">TEXT</div>
     <div class="row">
-      <input id="txt" placeholder="Text likho" style="flex:1;padding:9px;border-radius:8px;border:1px solid #2d3944;background:#10161b;color:#fff" oninput="drawFinal()">
+      <input type="text" id="txt" placeholder="Text likho" oninput="drawFinal()">
       <input type="color" id="tcol" value="#ffffff" oninput="drawFinal()">
     </div>
 
+    <div class="lbl">EXPORT</div>
+    <label class="chk"><input type="checkbox" id="wm" checked onchange="drawFinal()">sovienter.com watermark lagao</label>
     <div class="row">
-      <label><input type="checkbox" id="wm" checked onchange="drawFinal()"> sovienter.com watermark</label>
+      <button class="p" onclick="save('png')">↓ PNG</button>
+      <button onclick="save('jpg')">↓ JPG</button>
     </div>
-
-    <div class="row">
-      <button class="p" onclick="save('png')">⬇ PNG Save</button>
-      <button onclick="save('jpg')">⬇ JPG Save</button>
-    </div>
-
-    <p style="color:#93a2b0;font-size:13px;margin:0">Photo upload karo → box kheech ke <b>Crop Lagao</b> dabao → phir filter/text lagao → Save karo</p>
+    <button class="green" onclick="shareWA()">💬 WhatsApp Share</button>
+    <p class="note">Photo upload karo → box kheech ke <b>Crop Lagao</b> dabao → phir filter/text lagao → Save karo</p>
   </div>
+
+  <footer>
+    <div class="site">sovienter.com</div>
+    <p>Sovienter Studio - Photo crop, filter aur poster maker. Free aur fast.</p>
+    <div class="links">
+      <a href="index.html">Scanner</a><a href="converter.html">Converter</a>
+      <a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a>
+    </div>
+    <p>Contact&nbsp;&nbsp;<a href="mailto:contact@sovienter.com">contact@sovienter.com</a></p>
+    <p>© 2026 sovienter.com | Sovienter Studio. All rights reserved.<br>Made in India</p>
+  </footer>
 </div>
 
 <div id="msg"></div>
 
 <script>
-let cropper=null, baseCanvas=null, bgMode='none';
+let cropper=null,baseCanvas=null,bgMode='none';
 const imgEl=document.getElementById('img');
 const canvas=document.getElementById('previewCanvas');
 const ctx=canvas.getContext('2d');
 
-function toast(t){
-  const m=document.getElementById('msg');
-  m.textContent=t; m.style.display='block';
-  setTimeout(()=>m.style.display='none',2500);
-}
+function toast(t){const m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2500);}
 
 function loadPhoto(src){
   if(cropper){cropper.destroy();cropper=null;}
-  baseCanvas=null;
-  canvas.style.display='none';
+  baseCanvas=null;canvas.style.display='none';
+  document.getElementById('empty').style.display='none';
   imgEl.onload=function(){
     imgEl.style.display='block';
     cropper=new Cropper(imgEl,{aspectRatio:NaN,viewMode:1,autoCropArea:0.9});
@@ -120,24 +180,19 @@ function loadPhoto(src){
 }
 
 document.getElementById('file').addEventListener('change',function(e){
-  const f=e.target.files[0];
-  if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>loadPhoto(r.result);
-  r.readAsDataURL(f);
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>loadPhoto(r.result);r.readAsDataURL(f);
   e.target.value='';
 });
 
-function setRatio(r){ if(cropper)cropper.setAspectRatio(r); }
+function setRatio(r){if(cropper)cropper.setAspectRatio(r);}
 
 function applyCrop(){
   if(!cropper){toast('Pehle photo upload karo');return;}
   baseCanvas=cropper.getCroppedCanvas({imageSmoothingQuality:'high',maxWidth:1800,maxHeight:1800});
-  cropper.destroy(); cropper=null;
-  imgEl.style.display='none';
-  canvas.style.display='block';
-  drawFinal();
-  toast('Crop lag gaya, ab edit karo');
+  cropper.destroy();cropper=null;
+  imgEl.style.display='none';canvas.style.display='block';
+  drawFinal();toast('Crop lag gaya, ab edit karo');
 }
 
 function preset(n){
@@ -146,54 +201,41 @@ function preset(n){
   if(n==='bw'){b.value=100;c.value=110;s.value=0;}
   if(n==='vintage'){b.value=110;c.value=90;s.value=70;}
   if(n==='none'){b.value=100;c.value=100;s.value=100;}
-  drawFinal();
+  bv.value=b.value;cv.value=c.value;sv.value=s.value;drawFinal();
 }
 
 function drawFinal(){
   if(!baseCanvas)return;
-  const br=document.getElementById('b').value;
-  const co=document.getElementById('c').value;
-  const sa=document.getElementById('s').value;
+  const br=b.value,co=c.value,sa=s.value;
   const text=document.getElementById('txt').value.trim();
-  const tcol=document.getElementById('tcol').value;
-
-  canvas.width=baseCanvas.width;
-  canvas.height=baseCanvas.height;
-  ctx.filter=`brightness(${br}%) contrast(${co}%) saturate(${sa}%)`;
-
+  canvas.width=baseCanvas.width;canvas.height=baseCanvas.height;
+  const flt=`brightness(${br}%) contrast(${co}%) saturate(${sa}%)`;
   if(bgMode!=='none'){
     ctx.filter='none';
     ctx.fillStyle=bgMode==='white'?'#ffffff':bgMode==='black'?'#000000':document.getElementById('bg').value;
     ctx.fillRect(0,0,canvas.width,canvas.height);
     const pad=Math.round(canvas.width*0.05);
-    ctx.filter=`brightness(${br}%) contrast(${co}%) saturate(${sa}%)`;
+    ctx.filter=flt;
     ctx.drawImage(baseCanvas,pad,pad,canvas.width-pad*2,canvas.height-pad*2);
-  }else{
-    ctx.drawImage(baseCanvas,0,0);
-  }
+  }else{ctx.filter=flt;ctx.drawImage(baseCanvas,0,0);}
   ctx.filter='none';
-
   if(text){
     const fs=Math.max(18,Math.round(canvas.width*0.055));
-    ctx.font=`bold ${fs}px sans-serif`;
-    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font=`bold ${fs}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillStyle='rgba(0,0,0,0.5)';
     ctx.fillText(text,canvas.width/2+2,canvas.height*0.9+2);
-    ctx.fillStyle=tcol;
+    ctx.fillStyle=document.getElementById('tcol').value;
     ctx.fillText(text,canvas.width/2,canvas.height*0.9);
   }
-
   if(document.getElementById('wm').checked){
     const fs=Math.max(14,Math.round(canvas.width*0.022));
-    const pad=Math.round(fs*0.7), tt='sovienter.com';
+    const pad=Math.round(fs*0.7),tt='sovienter.com';
     ctx.font=`700 ${fs}px sans-serif`;
-    const bw=ctx.measureText(tt).width+pad*2, bh=fs+pad;
-    const x=canvas.width-bw-pad, y=canvas.height-bh-pad*0.7;
-    ctx.fillStyle='rgba(16,24,40,0.8)';
-    ctx.beginPath();
-    if(ctx.roundRect)ctx.roundRect(x,y,bw,bh,bh/2); else ctx.rect(x,y,bw,bh);
-    ctx.fill();
-    ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const bw=ctx.measureText(tt).width+pad*2,bh=fs+pad;
+    const x=canvas.width-bw-pad,y=canvas.height-bh-pad*0.7;
+    ctx.fillStyle='rgba(11,17,24,0.85)';ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,bw,bh,bh/2);else ctx.rect(x,y,bw,bh);
+    ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(tt,x+bw/2,y+bh/2);
   }
 }
@@ -201,14 +243,23 @@ function drawFinal(){
 function save(fmt){
   if(!baseCanvas){toast('Pehle photo upload karke Crop Lagao');return;}
   drawFinal();
-  canvas.toBlob(function(b){
+  canvas.toBlob(function(bl){
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(b);
-    a.download='sovienter-photo.'+fmt;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-    toast('Save ho gaya');
+    a.href=URL.createObjectURL(bl);a.download='sovienter-photo.'+fmt;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Save ho gaya');
   },fmt==='png'?'image/png':'image/jpeg',0.92);
+}
+
+async function shareWA(){
+  if(!baseCanvas){toast('Pehle photo upload karke Crop Lagao');return;}
+  drawFinal();
+  canvas.toBlob(async function(bl){
+    const f=new File([bl],'sovienter-photo.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      try{await navigator.share({files:[f],text:'sovienter.com se banaya'});}catch(e){}
+    }else{save('png');toast('Save ho gaya, WhatsApp me bhej do');}
+  },'image/png');
 }
 
 try{
