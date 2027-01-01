@@ -3,6 +3,6 @@
   "target": {
     "namespace": "android_app",
     "package_name": "com.sovienter.twa",
-    "sha256_cert_fingerprints": ["74:B7:91:E0:27:46:AE:8C:11:F1:9E:CF:0A:A8:D3:A3:B0:B3:65:74:C0:86:B9:9C:57:4F:FA:94:2C:2C:3E:FF"]
+    "sha256_cert_fingerprints": ["74:B7:91:E0:27:46:AE:8C:11:F1:9E:CF:0A:A8:D3:A3:B0:B3:65:74:C0:86:B9:9C:57:4F:FA:94:2C:2C:3E:FF", "12:CA:8A:7C:BF:72:4A:A7:39:CE:15:40:03:03:27:D5:B4:7E:DC:02:F1:9E:16:01:4E:40:F7:B3:1C:4B:87:0D"]
   }
 }]
